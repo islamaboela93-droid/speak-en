@@ -1,0 +1,1605 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e7a68">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>إنجليزي كل يوم — نطق ومحادثة وكلمات</title>
+<style>
+:root{
+  --bg:#f4f1ec; --card:#ffffff; --ink:#221f1d; --ink2:#6f6763; --ink3:#9a938e;
+  --line:#e9e4dd; --teal:#0e7a68; --teal-2:#0a5d50; --teal-soft:#e4f1ed;
+  --amber:#a9721c; --amber-soft:#fbf1e0; --red:#c0392b; --red-soft:#fbeae8;
+  --r:18px; --shadow:0 1px 2px rgba(34,31,29,.06),0 8px 24px rgba(34,31,29,.05);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Arabic","Noto Naskh Arabic",Tahoma,Arial,sans-serif;
+  font-size:15px; line-height:1.65; -webkit-font-smoothing:antialiased;
+  padding-bottom:calc(78px + env(safe-area-inset-bottom));
+}
+.en{direction:ltr; unicode-bidi:isolate; font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+button{font-family:inherit; font-size:inherit; color:inherit; cursor:pointer; border:0; background:none}
+h1,h2,h3{margin:0; font-weight:700; letter-spacing:-.01em}
+p{margin:0}
+
+/* shell */
+.wrap{max-width:720px; margin:0 auto; padding:0 14px}
+.top{
+  position:sticky; top:0; z-index:20; background:rgba(244,241,236,.92);
+  backdrop-filter:saturate(180%) blur(10px); -webkit-backdrop-filter:saturate(180%) blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.top-in{max-width:720px; margin:0 auto; padding:10px 14px; display:flex; align-items:center; gap:10px}
+.brand{font-size:16px; font-weight:700}
+.brand small{display:block; font-size:11px; font-weight:400; color:var(--ink2); letter-spacing:0}
+.spacer{flex:1}
+.streak{display:inline-flex; align-items:center; gap:5px; background:var(--card); border:1px solid var(--line);
+  border-radius:999px; padding:5px 10px; font-size:12.5px; font-weight:700; color:var(--teal-2)}
+main{padding-top:14px}
+.screen{display:none}
+.screen.on{display:block}
+
+/* nav */
+.tabs{
+  position:fixed; bottom:0; left:0; right:0; z-index:30; background:rgba(255,255,255,.96);
+  backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border-top:1px solid var(--line);
+  padding-bottom:env(safe-area-inset-bottom);
+}
+.tabs-in{max-width:720px; margin:0 auto; display:grid; grid-template-columns:repeat(4,1fr)}
+.tab{display:flex; flex-direction:column; align-items:center; gap:2px; padding:9px 2px 8px; font-size:11.5px; color:var(--ink2)}
+.tab .ico{font-size:19px; line-height:1}
+.tab.on{color:var(--teal); font-weight:700}
+
+/* cards */
+.card{background:var(--card); border-radius:var(--r); padding:16px; box-shadow:var(--shadow); margin-bottom:12px}
+.card.flat{box-shadow:none; border:1px solid var(--line)}
+.row{display:flex; align-items:center; gap:10px}
+.row.wrap{flex-wrap:wrap}
+.between{justify-content:space-between}
+.muted{color:var(--ink2); font-size:13px}
+.small{font-size:12.5px}
+.h2{font-size:17px; margin-bottom:2px}
+.h3{font-size:14.5px; font-weight:700}
+.label{font-size:11.5px; font-weight:700; letter-spacing:.06em; color:var(--ink3); text-transform:uppercase; margin-bottom:6px}
+hr{border:0; border-top:1px solid var(--line); margin:12px 0}
+
+/* buttons */
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:7px; min-height:46px; padding:0 18px;
+  border-radius:12px; font-weight:700; font-size:14.5px; background:var(--card); border:1px solid var(--line); color:var(--ink)}
+.btn:active{transform:scale(.985)}
+.btn.primary{background:var(--teal); border-color:var(--teal); color:#fff}
+.btn.ghost{background:transparent}
+.btn.soft{background:var(--teal-soft); border-color:transparent; color:var(--teal-2)}
+.btn.danger{background:var(--red-soft); border-color:transparent; color:var(--red)}
+.btn.wide{width:100%}
+.btn:disabled{opacity:.5}
+.btn.sm{min-height:36px; padding:0 12px; font-size:13px; border-radius:10px}
+.pill{display:inline-flex; align-items:center; gap:6px; border-radius:999px; padding:4px 10px; font-size:12px; font-weight:700;
+  background:var(--teal-soft); color:var(--teal-2)}
+.pill.amber{background:var(--amber-soft); color:var(--amber)}
+.pill.grey{background:#f1eeea; color:var(--ink2)}
+
+/* progress */
+.bar{height:8px; border-radius:999px; background:#efeae4; overflow:hidden}
+.bar > i{display:block; height:100%; background:var(--teal); border-radius:999px; transition:width .3s}
+
+/* today */
+.plan{display:grid; gap:10px}
+.plan-item{display:flex; align-items:center; gap:12px; background:var(--card); border-radius:var(--r); padding:14px 16px;
+  box-shadow:var(--shadow); text-align:right; width:100%}
+.plan-item .big{font-size:22px}
+.numbadge{width:40px;height:40px;border-radius:50%;background:var(--teal-soft);color:var(--teal-2);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;flex:0 0 auto}
+.icobadge{width:40px;height:40px;border-radius:13px;background:var(--teal-soft);color:var(--teal-2);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.plan-item .t{font-weight:700; font-size:14.5px}
+.plan-item .d{font-size:12.5px; color:var(--ink2)}
+.plan-item .go{margin-inline-start:auto; color:var(--teal); font-weight:700; font-size:13px; white-space:nowrap}
+
+/* pronunciation */
+.target{text-align:center; padding:8px 0 4px}
+.target .word{font-size:34px; font-weight:700; letter-spacing:-.02em; direction:ltr}
+.target .ar{font-size:15px; color:var(--ink2); margin-top:4px}
+.target .say{font-size:15px; color:var(--teal-2); margin-top:6px; font-weight:700}
+.tip{background:var(--amber-soft); color:#6d4a12; border-radius:12px; padding:10px 12px; font-size:13px; margin-top:10px}
+.tip b{color:#5a3c0c}
+.recwrap{display:flex; align-items:center; justify-content:center; gap:16px; margin:14px 0 6px}
+.rec{width:74px; height:74px; border-radius:50%; background:var(--teal); color:#fff; font-size:13px; font-weight:700;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; box-shadow:0 6px 18px rgba(14,122,104,.28)}
+.rec.recording{background:var(--red); box-shadow:0 6px 18px rgba(192,57,43,.3); animation:pulse 1.4s infinite}
+@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.06)}100%{transform:scale(1)}}
+.rec .ic{font-size:22px}
+.roundbtn{width:52px; height:52px; border-radius:50%; background:#f3efea; border:1px solid var(--line);
+  display:flex; align-items:center; justify-content:center; font-size:19px}
+.metrics{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:10px}
+.metric{background:#f7f4f0; border-radius:12px; padding:9px 8px; text-align:center}
+.metric .v{font-weight:700; font-size:15px}
+.metric .k{font-size:11px; color:var(--ink2)}
+.feedback{border-radius:12px; padding:11px 12px; font-size:13.5px; margin-top:10px}
+.feedback.good{background:var(--teal-soft); color:#0a5346}
+.feedback.warn{background:var(--amber-soft); color:#6d4a12}
+.feedback.bad{background:var(--red-soft); color:#8c2a20}
+.chips{display:flex; gap:6px; flex-wrap:wrap; margin-top:10px}
+.chip{background:#f1eeea; border-radius:999px; padding:6px 12px; font-size:12.5px; color:var(--ink2)}
+.chip.on{background:var(--teal); color:#fff; font-weight:700}
+
+/* chat */
+.chat{display:flex; flex-direction:column; gap:9px; margin:12px 0}
+.msg{max-width:88%; padding:10px 13px; border-radius:16px; font-size:14.5px; line-height:1.55}
+.msg.tutor{background:#f2eeea; border-bottom-right-radius:6px; align-self:flex-start}
+.msg.me{background:var(--teal); color:#fff; border-bottom-left-radius:6px; align-self:flex-end}
+.msg .tr{display:block; font-size:12.5px; color:var(--ink2); margin-top:5px; padding-top:5px; border-top:1px dashed #d9d3cc}
+.msg.me .tr{color:#d7ece7; border-color:#3d8f80}
+.msg .saybtn{margin-top:6px; font-size:12px; color:var(--teal-2); font-weight:700}
+.speakline{display:flex; gap:8px; align-items:center}
+.inputbar{display:flex; gap:8px; align-items:flex-end; margin-top:8px}
+.inputbar textarea{flex:1; min-height:46px; max-height:120px; padding:12px; border-radius:12px; border:1px solid var(--line);
+  background:var(--card); font-family:inherit; font-size:14.5px; resize:none; direction:ltr; text-align:left}
+.hintbox{background:var(--amber-soft); border-radius:12px; padding:11px 12px; font-size:13px; color:#6d4a12}
+.hintbox .model{direction:ltr; text-align:left; font-weight:700; color:#4d3409; margin-top:4px}
+.score{font-size:12px; color:var(--ink2)}
+
+/* words */
+.deck{display:flex; align-items:center; gap:12px; padding:13px 14px; border-bottom:1px solid var(--line); width:100%; text-align:right}
+.deck:last-child{border-bottom:0}
+.deck .nm{font-weight:700; font-size:14.5px}
+.deck .st{font-size:12px; color:var(--ink2)}
+.deck .num{margin-inline-start:auto; font-size:12px; color:var(--ink2); white-space:nowrap}
+.wordcard{background:var(--card); border-radius:var(--r); box-shadow:var(--shadow); padding:18px 16px; text-align:center; margin-bottom:12px}
+.wordcard .w{font-size:30px; font-weight:700; direction:ltr; letter-spacing:-.02em}
+.wordcard .a{font-size:17px; color:var(--teal-2); font-weight:700; margin-top:2px}
+.wordcard .ex{direction:ltr; text-align:left; font-size:14px; color:var(--ink2); margin-top:10px; background:#f7f4f0; border-radius:10px; padding:10px 12px}
+.opt{display:block; width:100%; text-align:center; padding:14px; border-radius:12px; border:1px solid var(--line);
+  background:var(--card); margin-bottom:8px; font-size:15px; font-weight:600}
+.opt.ltr{direction:ltr}
+.opt.correct{background:var(--teal-soft); border-color:var(--teal); color:#0a5346}
+.opt.wrong{background:var(--red-soft); border-color:#e5b6b0; color:#8c2a20}
+.toolbar{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px}
+.setting{display:flex; align-items:center; justify-content:space-between; padding:12px 0; border-bottom:1px solid var(--line)}
+.setting:last-child{border-bottom:0}
+select,input[type=number]{font-family:inherit; font-size:14px; padding:8px 10px; border-radius:10px; border:1px solid var(--line); background:var(--card); color:var(--ink)}
+.big-num{font-size:26px; font-weight:700; line-height:1.1}
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.center{text-align:center}
+.mt{margin-top:12px}
+.mt6{margin-top:6px}
+.hide{display:none !important}
+.empty{text-align:center; color:var(--ink2); padding:26px 10px; font-size:14px}
+.recording-dot{width:9px;height:9px;border-radius:50%;background:#fff;display:inline-block}
+@media (min-width:600px){
+  body{font-size:15.5px}
+  .target .word{font-size:40px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <div class="brand">إنجليزي كل يوم<small>نطق · محادثة · كلمات</small></div>
+  <div class="spacer"></div>
+  <div class="streak" id="streakChip"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M12 2.2c.4 3 2.2 4.2 3.4 5.8 1.5 2 2.2 3.5 2.2 5.4 0 3.6-2.7 6.4-5.6 6.4S6.4 17 6.4 13.4c0-2.6 1.4-4.1 2.6-5.6.3 1 .9 1.7 1.6 2.1-.5-2.7.4-5.2 1.4-7.7z"/></svg> <span id="streakNum">0</span> يوم</div>
+</div></header>
+
+<main class="wrap">
+  <section class="screen on" id="scr-today"></section>
+  <section class="screen" id="scr-sound"></section>
+  <section class="screen" id="scr-talk"></section>
+  <section class="screen" id="scr-words"></section>
+</main>
+
+<nav class="tabs"><div class="tabs-in">
+  <button class="tab on" data-tab="today"><span class="ico"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg></span>النهاردة</button>
+  <button class="tab" data-tab="sound"><span class="ico"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="2.8" width="6" height="11.2" rx="3"/><path d="M5.2 11.2a6.8 6.8 0 0 0 13.6 0"/><path d="M12 18v3.2"/></svg></span>نطق</button>
+  <button class="tab" data-tab="talk"><span class="ico"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 12.2c0 4-3.8 7.2-8.5 7.2-1 0-2-.15-2.9-.42L4.5 20.5l1.2-3.4A6.9 6.9 0 0 1 3.5 12.2c0-4 3.8-7.2 8.5-7.2s8.5 3.2 8.5 7.2z"/></svg></span>محادثة</button>
+  <button class="tab" data-tab="words"><span class="ico"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.8h5.5A2.5 2.5 0 0 1 12 7.3v12.2a2 2 0 0 0-2-2H4z"/><path d="M20 4.8h-5.5A2.5 2.5 0 0 0 12 7.3v12.2a2 2 0 0 1 2-2h6z"/></svg></span>كلمات</button>
+</div></nav>
+<script>
+/* ============ content data ============ */
+const DECKS = [
+{id:'daily', name:'اليوم والروتين', icon:'☀️', items:[
+ {en:'wake up', ar:'يصحى من النوم', ex:"I wake up at six every morning."},
+ {en:'get dressed', ar:'يلبس هدومه', ex:"He gets dressed before breakfast."},
+ {en:'commute', ar:'مشوار الرواح والجية', ex:"My commute takes forty minutes."},
+ {en:'run errands', ar:'يقضي مشاوير', ex:"I run errands on Fridays."},
+ {en:'chores', ar:'شغل البيت', ex:"I do the chores after dinner."},
+ {en:'tidy up', ar:'يرتب', ex:"Please tidy up your room."},
+ {en:'laundry', ar:'الغسيل', ex:"The laundry is still wet."},
+ {en:'groceries', ar:'مشتريات الأكل', ex:"I bought groceries for the week."},
+ {en:'take a nap', ar:'ياخد غفوة', ex:"She takes a nap after lunch."},
+ {en:'oversleep', ar:'ينام أكتر من اللازم', ex:"I overslept and missed the bus."},
+ {en:'busy', ar:'مشغول', ex:"I am busy until five."},
+ {en:'free time', ar:'وقت الفراغ', ex:"What do you do in your free time?"},
+ {en:'hang out', ar:'يتسكع مع حد', ex:"We hang out at the weekend."},
+ {en:'catch up', ar:'يتابع أخبار حد', ex:"Let us catch up soon."},
+ {en:'schedule', ar:'جدول المواعيد', ex:"My schedule is full tomorrow."},
+ {en:'on time', ar:'في الميعاد', ex:"The bus was on time today."},
+ {en:'late', ar:'متأخر', ex:"Sorry I am late."},
+ {en:'early', ar:'بدري', ex:"I arrived early."},
+ {en:'usually', ar:'عادةً', ex:"I usually walk to work."},
+ {en:'rarely', ar:'نادراً', ex:"He rarely watches TV."}
+]},
+{id:'food', name:'الأكل والمطعم', icon:'🍽️', items:[
+ {en:'order', ar:'يطلب', ex:"We ordered two coffees."},
+ {en:'menu', ar:'قائمة الطعام', ex:"Can I see the menu, please?"},
+ {en:'bill', ar:'الفاتورة', ex:"Could we have the bill, please?"},
+ {en:'tip', ar:'بقشيش', ex:"They left a ten percent tip."},
+ {en:'waiter', ar:'الجرسون', ex:"The waiter brought the soup."},
+ {en:'starter', ar:'مقبلات', ex:"I will have soup as a starter."},
+ {en:'main course', ar:'الطبق الرئيسي', ex:"The main course was excellent."},
+ {en:'dessert', ar:'الحلو', ex:"Do you want dessert?"},
+ {en:'spicy', ar:'حار', ex:"This curry is too spicy."},
+ {en:'salty', ar:'مالح', ex:"The soup is a bit salty."},
+ {en:'fresh', ar:'طازج', ex:"The fish is fresh today."},
+ {en:'raw', ar:'نيء', ex:"I do not eat raw meat."},
+ {en:'boiled', ar:'مسلوق', ex:"Boiled eggs for breakfast."},
+ {en:'fried', ar:'مقلي', ex:"Fried chicken is heavy."},
+ {en:'grilled', ar:'مشوي', ex:"Grilled fish is healthier."},
+ {en:'takeaway', ar:'تيك أواي', ex:"We ordered takeaway pizza."},
+ {en:'reservation', ar:'حجز', ex:"I have a reservation for two."},
+ {en:'portion', ar:'حجم الحصة', ex:"The portion is big enough."},
+ {en:'delicious', ar:'لذيذ', ex:"That was delicious."},
+ {en:'taste', ar:'الطعم', ex:"This tea has a strange taste."}
+]},
+{id:'travel', name:'السفر والمطار', icon:'✈️', items:[
+ {en:'boarding pass', ar:'بطاقة الصعود', ex:"Show your boarding pass at the gate."},
+ {en:'gate', ar:'بوابة الطيارة', ex:"The flight leaves from gate twelve."},
+ {en:'luggage', ar:'الشنط', ex:"My luggage is missing."},
+ {en:'carry-on bag', ar:'شنطة اليد', ex:"One carry-on bag is allowed."},
+ {en:'delay', ar:'تأخير', ex:"There is a two-hour delay."},
+ {en:'departure', ar:'المغادرة', ex:"Departure is at seven forty."},
+ {en:'arrival', ar:'الوصول', ex:"The arrival time is nine fifteen."},
+ {en:'passport control', ar:'الجوازات', ex:"Passport control took an hour."},
+ {en:'customs', ar:'الجمارك', ex:"We went through customs quickly."},
+ {en:'connecting flight', ar:'رحلة ترانزيت', ex:"I have a connecting flight in Dubai."},
+ {en:'aisle seat', ar:'كرسي على الممر', ex:"I would like an aisle seat."},
+ {en:'window seat', ar:'كرسي عند الشباك', ex:"He asked for a window seat."},
+ {en:'check in', ar:'يعمل تشيك إن', ex:"Check in online before you go."},
+ {en:'book a ticket', ar:'يحجز تذكرة', ex:"I booked a return ticket."},
+ {en:'one-way', ar:'اتجاه واحد', ex:"A one-way ticket to Cairo, please."},
+ {en:'return ticket', ar:'ذهاب وعودة', ex:"How much is a return ticket?"},
+ {en:'cancel', ar:'يلغي', ex:"The flight was cancelled."},
+ {en:'on board', ar:'على الطيارة', ex:"Food is served on board."},
+ {en:'souvenir', ar:'تذكار', ex:"I bought a small souvenir."},
+ {en:'abroad', ar:'بره البلد', ex:"She works abroad."}
+]},
+{id:'health', name:'الصحة والجسم', icon:'🩺', items:[
+ {en:'pain', ar:'ألم', ex:"I have a pain in my back."},
+ {en:'headache', ar:'صداع', ex:"I have a bad headache."},
+ {en:'fever', ar:'حرارة', ex:"The child has a fever."},
+ {en:'cough', ar:'كحة', ex:"A dry cough for three days."},
+ {en:'sore throat', ar:'التهاب في الزور', ex:"I have a sore throat."},
+ {en:'stomach ache', ar:'مغص', ex:"She has a stomach ache."},
+ {en:'dizzy', ar:'دايخ', ex:"I feel dizzy when I stand up."},
+ {en:'tired', ar:'تعبان', ex:"I am always tired in the morning."},
+ {en:'allergy', ar:'حساسية', ex:"He has an allergy to nuts."},
+ {en:'prescription', ar:'روشتة', ex:"The doctor wrote a prescription."},
+ {en:'pharmacy', ar:'صيدلية', ex:"The pharmacy is open late."},
+ {en:'appointment', ar:'ميعاد', ex:"I would like an appointment with the doctor."},
+ {en:'symptom', ar:'عَرَض', ex:"What are the symptoms?"},
+ {en:'treatment', ar:'علاج', ex:"The treatment lasts two weeks."},
+ {en:'recover', ar:'يتعافى', ex:"He recovered quickly."},
+ {en:'injury', ar:'إصابة', ex:"It is a minor injury."},
+ {en:'blood pressure', ar:'ضغط الدم', ex:"Your blood pressure is normal."},
+ {en:'breathe', ar:'يتنفس', ex:"Breathe in slowly and breathe out."},
+ {en:'swollen', ar:'وارم', ex:"My ankle is swollen."},
+ {en:'recover well', ar:'يتعافى كويس', ex:"Most patients recover well after surgery."}
+]},
+{id:'work', name:'الشغل والمكتب', icon:'💼', items:[
+ {en:'deadline', ar:'آخر ميعاد', ex:"The deadline is Friday."},
+ {en:'meeting', ar:'اجتماع', ex:"The meeting starts at ten."},
+ {en:'colleague', ar:'زميل', ex:"My colleague is on leave."},
+ {en:'manager', ar:'المدير', ex:"Ask the manager about it."},
+ {en:'task', ar:'مهمة', ex:"I finished the task early."},
+ {en:'report', ar:'تقرير', ex:"Send me the report, please."},
+ {en:'email', ar:'إيميل', ex:"I replied to your email."},
+ {en:'attach', ar:'يرفق', ex:"Please attach the file."},
+ {en:'reply', ar:'يرد', ex:"He has not replied yet."},
+ {en:'confirm', ar:'يأكد', ex:"Can you confirm the time?"},
+ {en:'reschedule', ar:'يعيد ترتيب الميعاد', ex:"We had to reschedule the meeting."},
+ {en:'overtime', ar:'وقت إضافي', ex:"I worked overtime last night."},
+ {en:'salary', ar:'المرتب', ex:"The salary is paid monthly."},
+ {en:'raise', ar:'زيادة في المرتب', ex:"She asked for a raise."},
+ {en:'interview', ar:'مقابلة', ex:"My interview is on Sunday."},
+ {en:'experience', ar:'خبرة', ex:"Five years of experience."},
+ {en:'skill', ar:'مهارة', ex:"Communication is an important skill."},
+ {en:'responsible for', ar:'مسؤول عن', ex:"I am responsible for the schedule."},
+ {en:'work from home', ar:'يشتغل من البيت', ex:"I work from home on Tuesdays."},
+ {en:'apply', ar:'يتقدم لوظيفة', ex:"I applied for a new job."}
+]},
+{id:'money', name:'الفلوس والشرا', icon:'💳', items:[
+ {en:'price', ar:'السعر', ex:"What is the price?"},
+ {en:'expensive', ar:'غالي', ex:"That is too expensive."},
+ {en:'cheap', ar:'رخيص', ex:"It was cheap and good."},
+ {en:'discount', ar:'خصم', ex:"Is there a discount?"},
+ {en:'receipt', ar:'إيصال', ex:"Keep the receipt."},
+ {en:'refund', ar:'استرداد الفلوس', ex:"I asked for a refund."},
+ {en:'exchange', ar:'يستبدل', ex:"Can I exchange this shirt?"},
+ {en:'size', ar:'المقاس', ex:"Do you have a bigger size?"},
+ {en:'try on', ar:'يقيس', ex:"Can I try it on?"},
+ {en:'cash', ar:'كاش', ex:"I will pay in cash."},
+ {en:'card', ar:'كارت', ex:"Can I pay by card?"},
+ {en:'change', ar:'فكة', ex:"Do you have change for a hundred?"},
+ {en:'save money', ar:'يوفر فلوس', ex:"I am saving money for a car."},
+ {en:'borrow', ar:'يستلف', ex:"Can I borrow fifty pounds?"},
+ {en:'lend', ar:'يسلّف', ex:"He lent me his car."},
+ {en:'owe', ar:'مدين بـ', ex:"I owe you twenty pounds."},
+ {en:'bill', ar:'فاتورة', ex:"The electricity bill arrived."},
+ {en:'budget', ar:'ميزانية', ex:"We are over budget this month."},
+ {en:'worth it', ar:'يستاهل', ex:"It is expensive but worth it."},
+ {en:'bargain', ar:'صفقة رابحة', ex:"That was a real bargain."}
+]},
+{id:'feelings', name:'الناس والمشاعر', icon:'🙂', items:[
+ {en:'happy', ar:'مبسوط', ex:"She looks happy today."},
+ {en:'angry', ar:'غضبان', ex:"He was angry about the delay."},
+ {en:'worried', ar:'قلقان', ex:"I am worried about the result."},
+ {en:'nervous', ar:'متوتر', ex:"I feel nervous before a talk."},
+ {en:'excited', ar:'متحمس', ex:"We are excited about the trip."},
+ {en:'upset', ar:'زعلان', ex:"She was upset with me."},
+ {en:'proud', ar:'فخور', ex:"I am proud of my work."},
+ {en:'confident', ar:'واثق', ex:"He is confident in English."},
+ {en:'shy', ar:'خجول', ex:"He is too shy to speak."},
+ {en:'polite', ar:'مؤدب', ex:"That was a polite answer."},
+ {en:'rude', ar:'قليل الأدب', ex:"It is rude to interrupt."},
+ {en:'kind', ar:'طيب', ex:"She is kind to everyone."},
+ {en:'honest', ar:'صادق', ex:"Be honest with the patient."},
+ {en:'patient', ar:'صبور', ex:"You need to be patient."},
+ {en:'stubborn', ar:'عنيد', ex:"He is very stubborn."},
+ {en:'funny', ar:'مضحك', ex:"The film was funny."},
+ {en:'boring', ar:'ممل', ex:"The lesson was boring."},
+ {en:'friendly', ar:'ودود', ex:"The staff were friendly."},
+ {en:'lonely', ar:'حاسس بالوحدة', ex:"He feels lonely in a new city."},
+ {en:'grateful', ar:'شاكر', ex:"I am grateful for your help."}
+]},
+{id:'city', name:'الجو والمدينة', icon:'🌤️', items:[
+ {en:'weather', ar:'الطقس', ex:"The weather is nice today."},
+ {en:'hot', ar:'حر', ex:"It is very hot in summer."},
+ {en:'cold', ar:'برد', ex:"It gets cold at night."},
+ {en:'humid', ar:'رطب', ex:"The air is humid in August."},
+ {en:'windy', ar:'فيه هوا', ex:"It is windy by the sea."},
+ {en:'rainy', ar:'ممطر', ex:"The rainy season starts now."},
+ {en:'forecast', ar:'توقعات الجو', ex:"The forecast says rain tomorrow."},
+ {en:'temperature', ar:'درجة الحرارة', ex:"The temperature is thirty today."},
+ {en:'sunny', ar:'مشمس', ex:"It was sunny all morning."},
+ {en:'cloudy', ar:'مغيّم', ex:"It is cloudy but warm."},
+ {en:'traffic', ar:'الزحمة', ex:"The traffic was terrible."},
+ {en:'crowded', ar:'زحمة ناس', ex:"The market is crowded on Friday."},
+ {en:'neighbourhood', ar:'الحي', ex:"It is a quiet neighbourhood."},
+ {en:'downtown', ar:'وسط البلد', ex:"We walked downtown."},
+ {en:'suburb', ar:'ضاحية', ex:"They live in a suburb."},
+ {en:'crossroads', ar:'تقاطع', ex:"Turn left at the crossroads."},
+ {en:'one-way street', ar:'شارع اتجاه واحد', ex:"This is a one-way street."},
+ {en:'parking', ar:'ركنة', ex:"Parking is hard to find."},
+ {en:'queue', ar:'طابور', ex:"There was a long queue."},
+ {en:'rush hour', ar:'وقت الزحمة', ex:"Avoid the rush hour."}
+]}
+];
+
+/* ============ pronunciation ============ */
+const PRON = [
+{id:'pb', name:'P و B', icon:'🅿️', tip:'الـ P فيها نَفَس هوا، والـ B من غير نفس. حط إيدك قدام بقك: لازم تحس بهوا في P بس.', items:[
+ {w:'pen', say:'پِن', tip:'P: اطلع هوا مع الصوت'},
+ {w:'Ben', say:'بِن', tip:'B: من غير هوا'},
+ {w:'pack', say:'پاك'},
+ {w:'back', say:'باك'},
+ {w:'copy', say:'كوپي'},
+ {w:'happy', say:'هاپي'}
+]},
+{id:'vf', name:'V و F', icon:'🅵', tip:'الـ V بتطلع من بين السنان والشفة السفلى مع صوت، والـ F نفس المكان من غير صوت.', items:[
+ {w:'van', say:'ڤان'},
+ {w:'fan', say:'فان'},
+ {w:'very', say:'ڤيري'},
+ {w:'ferry', say:'فيري'},
+ {w:'save', say:'سيڤ'},
+ {w:'safe', say:'سيف'}
+]},
+{id:'th1', name:'TH (ث)', icon:'🦷', tip:'حط طرف لسانك بين سنانك واطلع هوا: صوت بين الثاء والسين. مش «سينك» ولا «تينك».', items:[
+ {w:'think', say:'ثِنك'},
+ {w:'three', say:'ثري'},
+ {w:'month', say:'مَنث'},
+ {w:'healthy', say:'هيلثي'},
+ {w:'thousand', say:'ثاوزند'},
+ {w:'thirty', say:'ثيرتي'}
+]},
+{id:'th2', name:'TH (ذ)', icon:'💧', tip:'نفس وضع اللسان لكن مع صوت: زي «ذ» في العربي.', items:[
+ {w:'this', say:'ذِس'},
+ {w:'brother', say:'برَذَر'},
+ {w:'weather', say:'ويذَر'},
+ {w:'they', say:'ذَي'},
+ {w:'together', say:'تُجِذَر'},
+ {w:'breathe', say:'بريذ'}
+]},
+{id:'chsh', name:'CH و SH', icon:'🎯', tip:'CH = ت + ش مع بعض. SH = ش بس من غير ت.', items:[
+ {w:'cheap', say:'تشيپ'},
+ {w:'sheep', say:'شيپ'},
+ {w:'chair', say:'تشير'},
+ {w:'share', say:'شير'},
+ {w:'watch', say:'واتش'},
+ {w:'wash', say:'واش'}
+]},
+{id:'ed', name:'نهاية ed', icon:'⏱️', tip:'worked = «ووركت» (t). played = «بلِيد» (d). wanted = «وانتد» (id). مش كلها «إد».', items:[
+ {w:'worked', say:'ووركت'},
+ {w:'played', say:'بلِيد'},
+ {w:'wanted', say:'وانتِد'},
+ {w:'asked', say:'أسكت'},
+ {w:'finished', say:'فينِشت'},
+ {w:'needed', say:'نيدِد'}
+]},
+{id:'cluster', name:'حروف متلزقة', icon:'🧱', tip:'متحطش حركة بين الحروف: street مش «إستريت». ابدأ بالـ s وخش على الـ t علطول.', items:[
+ {w:'street', say:'ستريت'},
+ {w:'asked', say:'أسكت'},
+ {w:'texts', say:'تيكستس'},
+ {w:'months', say:'مَنثس'},
+ {w:'world', say:'وورلد'},
+ {w:'surgery', say:'سيرجري'}
+]},
+{id:'silent', name:'حروف ساكتة', icon:'🤫', tip:'حروف بتتكتب وبتتقالش.', items:[
+ {w:'knife', say:'نايف', tip:'الـ k ساكتة'},
+ {w:'hour', say:'آوَر', tip:'الـ h ساكتة'},
+ {w:'island', say:'آيلاند', tip:'الـ s ساكتة'},
+ {w:'receipt', say:'رِسيت', tip:'الـ p ساكتة'},
+ {w:'salmon', say:'سامَن', tip:'الـ l ساكتة'},
+ {w:'Wednesday', say:'وِنزدي', tip:'الـ d الأولى ساكتة'}
+]},
+{id:'stress', name:'نبرة الكلمة', icon:'🥁', tip:'المقطع المشدود أعلى وأطول. لو شدّيت المقطع الغلط، الكلمة تبقى غريبة.', items:[
+ {w:'comfortable', say:'كَمفتَبِل', tip:'3 مقاطع مش 4: KUMF-tuh-bul'},
+ {w:'vegetables', say:'ڤِجتَبِلز', tip:'VEJ-tuh-bulz'},
+ {w:'chocolate', say:'تشوكليت', tip:'CHOK-lut'},
+ {w:'photographer', say:'فَتُجرَفَر', tip:'pho-TOG-ra-fer'},
+ {w:'address', say:'أدرِس', tip:'a-DRESS (الفعل والاسم)'},
+ {w:'analysis', say:'أنالِسِس', tip:'a-NAL-a-sis'}
+]},
+{id:'sent', name:'جُمل كاملة', icon:'💬', tip:'اقرا الجملة كوحدة واحدة، ووقّف عند النقطة بس. ابدأ بطيء بعدين زوّد السرعة.', items:[
+ {w:"Could I have a glass of water, please?", say:'كود آي هاڤ أ جلاس أوف ووتر، پليز'},
+ {w:"I would like to book an appointment for tomorrow.", say:'آي وود لايك تو بوك أن أپوينتمنت فور تُومورو'},
+ {w:"Sorry, I did not catch that. Could you say it again?", say:'سوري، آي ديد نوت كاتش ذات. كود يو سي إت أجين؟'},
+ {w:"Thank you very much. That was very helpful.", say:'ثانك يو ڤيري متش. ذات واز ڤيري هيلبفُل'},
+ {w:"I am looking for the nearest pharmacy.", say:'آيم لوكينج فور ذَ نيَرِست فارمَسي'},
+ {w:"Let me check the schedule and get back to you.", say:'ليت مي تشيك ذَ سكيجول أند جيت باك تو يو'}
+]}
+];
+
+/* ============ conversations ============ */
+const SCEN = [
+{id:'clinic', name:'عند استقبال العيادة', icon:'🦷', lvl:'مبتدئ',
+ intro:'مريض جديد بيتصل بالعيادة. انت اللي بترد. اتكلم بجُمل قصيرة وواضحة.',
+ turns:[
+ {t:"Good morning. This is the dental clinic. How can I help you?", tr:'صباح الخير، عيادة الأسنان. أقدر أساعدك إزاي؟',
+  keys:['appointment','book','tooth','pain','check','want','need'], model:"Good morning. I would like to book an appointment, please."},
+ {t:"Of course. Are you in pain right now?", tr:'طبعاً. حضرتك بتوجع دلوقتي؟',
+  keys:['yes','no','pain','hurt','tooth','ache'], model:"Yes, I have a toothache on the lower right side."},
+ {t:"How long has it been hurting?", tr:'بقاله قد إيه بيوجع؟',
+  keys:['day','days','week','weeks','month','yesterday','since'], model:"It started about three days ago."},
+ {t:"We have a free slot tomorrow at five. Does that work for you?", tr:'فيه ميعاد فاضي بكرة الساعة خمسة. يناسب حضرتك؟',
+  keys:['yes','ok','okay','fine','works','perfect','good','no','morning'], model:"Tomorrow at five is perfect, thank you."},
+ {t:"Please bring your ID and any recent X-rays. Do you have insurance?", tr:'من فضلك هات البطاقة وأي أشعة حديثة. حضرتك عندك تأمين؟',
+  keys:['no','yes','insurance','cash','pay','card','have'], model:"I do not have insurance. I will pay in cash."},
+ {t:"Perfect. See you tomorrow at five.", tr:'تمام. نشوف حضرتك بكرة الساعة خمسة.',
+  keys:['thank','thanks','see you','bye','goodbye'], model:"Thank you very much. See you tomorrow."}
+]},
+{id:'rest', name:'في المطعم', icon:'🍽️', lvl:'مبتدئ',
+ intro:'داخل مطعم وبتطلب أكل. جرّب تطلب من غير ما تشاور على المنيو.',
+ turns:[
+ {t:"Good evening. A table for how many?", tr:'مساء الخير. طربيزة لكام فرد؟',
+  keys:['two','three','one','four','people','persons','single'], model:"A table for two, please."},
+ {t:"Here is the menu. Can I get you something to drink?", tr:'اتفضل المنيو. أجيبلكم حاجة تشربوها؟',
+  keys:['water','juice','coffee','tea','cola','please','nothing'], model:"Just water, please. No ice."},
+ {t:"Are you ready to order?", tr:'جاهزين تطلبوا؟',
+  keys:['yes','chicken','fish','rice','meat','order','soup','salad'], model:"Yes. I will have the grilled chicken with rice, please."},
+ {t:"Would you like a starter or a dessert?", tr:'تحبوا مقبلات ولا حلو؟',
+  keys:['no','yes','dessert','soup','salad','later','nothing'], model:"No starter, thank you. But I would like dessert later."},
+ {t:"How is everything?", tr:'الأكل عامل إيه؟',
+  keys:['good','delicious','great','fine','cold','salty','nice','tasty'], model:"It is delicious, thank you. Could I have some more water?"},
+ {t:"Would you like the bill?", tr:'تحبوا الفاتورة؟',
+  keys:['yes','bill','check','card','cash','please'], model:"Yes, please. Can I pay by card?"}
+]},
+{id:'airport', name:'في المطار', icon:'✈️', lvl:'متوسط',
+ intro:'بتعمل تشيك إن على رحلة. الأسئلة سريعة، جاوب بثقة.',
+ turns:[
+ {t:"Good morning. May I see your passport and your booking, please?", tr:'صباح الخير. ممكن أشوف الباسبور والحجز؟',
+  keys:['here','passport','yes','sure','booking'], model:"Good morning. Here is my passport and my booking."},
+ {t:"Are you checking in any bags?", tr:'فيه شنط هتتشيك؟',
+  keys:['one','two','bag','bags','no','yes','suitcase','none'], model:"Yes, one suitcase. And I will keep this bag with me."},
+ {t:"Please put your bag on the scale. Did you pack it yourself?", tr:'حط الشنطة على الميزان. حضرتك اللي رتبتها بنفسك؟',
+  keys:['yes','myself','no','packed'], model:"Yes, I packed it myself."},
+ {t:"Your gate is twelve. Boarding starts at six forty.", tr:'بوابتك رقم ١٢. الصعود يبدأ الساعة ٦:٤٠.',
+  keys:['thank','gate','okay','ok','understand','got'], model:"Thank you. Gate twelve, boarding at six forty."},
+ {t:"Do you prefer a window or an aisle seat?", tr:'تحب كرسي عند الشباك ولا على الممر؟',
+  keys:['window','aisle','no preference','any','middle'], model:"An aisle seat, please."},
+ {t:"Have a good flight.", tr:'رحلة سعيدة.',
+  keys:['thank','thanks','bye','you too'], model:"Thank you very much. Have a good day."}
+]},
+{id:'hotel', name:'في الفندق', icon:'🏨', lvl:'متوسط',
+ intro:'بتعمل تشيك إن في فندق بعد رحلة طويلة.',
+ turns:[
+ {t:"Welcome. Do you have a reservation?", tr:'أهلاً. حضرتك عامل حجز؟',
+  keys:['yes','no','reservation','booked','booking'], model:"Yes, I booked a double room for three nights."},
+ {t:"May I have your name and passport, please?", tr:'ممكن اسم حضرتك والباسبور؟',
+  keys:['name','here','passport','is'], model:"My name is Islam Ahmed. Here is my passport."},
+ {t:"Breakfast is from seven to ten. Would you like a room with a view?", tr:'الفطار من ٧ لـ ١٠. تحب غرفة بفيو؟',
+  keys:['yes','no','quiet','view','thanks','prefer'], model:"A quiet room would be great, if possible."},
+ {t:"Your room is three zero four. Checkout is at noon.", tr:'غرفتك ٣٠٤. الخروج الساعة ١٢ الضهر.',
+  keys:['thank','okay','ok','noon','checkout','understand'], model:"Thank you. Checkout at noon, understood."},
+ {t:"Is there anything else you need?", tr:'فيه أي حاجة تانية محتاجها؟',
+  keys:['wifi','password','taxi','no','yes','breakfast','thank'], model:"Could you tell me the Wi-Fi password, please?"},
+ {t:"Of course. Here is your key card.", tr:'طبعاً. اتفضل كارت الغرفة.',
+  keys:['thank','thanks','bye','evening'], model:"Thank you. Have a good evening."}
+]},
+{id:'interview', name:'مقابلة عمل', icon:'💼', lvl:'متقدم',
+ intro:'مقابلة عمل بالإنجليزي. جاوب في جملة أو جملتين، ومتخافش من الغلط.',
+ turns:[
+ {t:"Thanks for coming. Tell me a little about yourself.", tr:'شكراً لمجيئك. احكيلي شوية عن نفسك.',
+  keys:['dentist','surgeon','work','years','study','clinic','doctor'], model:"I am a dentist from Egypt. I have worked in my own clinic for six years."},
+ {t:"What do you do in your current role?", tr:'بتعمل إيه في شغلك الحالي؟',
+  keys:['patient','patients','treatment','surgery','manage','team','clinic'], model:"I treat patients, do surgery, and manage a small team."},
+ {t:"What is your biggest strength?", tr:'إيه أهم نقطة قوة عندك؟',
+  keys:['patient','care','calm','team','detail','organised','hard'], model:"I stay calm with difficult cases, and I explain treatment clearly to patients."},
+ {t:"And what is a weakness you are working on?", tr:'وإيه نقطة ضعف بتشتغل عليها؟',
+  keys:['english','time','delegate','learn','improve','speaking'], model:"My English speaking needs work, so I practise every day."},
+ {t:"Why do you want this position?", tr:'ليه عايز الوظيفة دي؟',
+  keys:['learn','grow','team','experience','new','improve'], model:"I want to learn from a bigger team and grow as a clinician."},
+ {t:"Do you have any questions for us?", tr:'عندك أي أسئلة لنا؟',
+  keys:['yes','training','schedule','team','no','hours'], model:"Yes. What does the training programme look like?"}
+]},
+{id:'taxi', name:'في التاكسي', icon:'🚕', lvl:'مبتدئ',
+ intro:'راكب تاكسي ورايح المطار، ومحتاج تفهم السعر والطريق.',
+ turns:[
+ {t:"Where to?", tr:'رايح فين؟',
+  keys:['airport','hotel','address','street','station','terminal'], model:"To the airport, please. Terminal two."},
+ {t:"Do you have luggage? I can help you with it.", tr:'فيه شنط؟ أقدر أساعدك.',
+  keys:['yes','one','two','thank','no','suitcase'], model:"Yes, one suitcase. Thank you."},
+ {t:"Highway or the city road?", tr:'الطريق السريع ولا جوه البلد؟',
+  keys:['highway','fast','city','whatever','you','quick'], model:"The highway, please. I am in a hurry."},
+ {t:"Traffic is heavy. It will take about forty minutes.", tr:'الزحمة جامدة. هتاخد حوالي ٤٠ دقيقة.',
+  keys:['okay','ok','fine','how much','cost','no problem'], model:"That is fine. How much will it cost, roughly?"},
+ {t:"About two hundred pounds.", tr:'حوالي ٢٠٠ جنيه.',
+  keys:['okay','ok','card','cash','expensive','fine'], model:"Can I pay by card?"},
+ {t:"Yes, of course. Here we are.", tr:'أيوه طبعاً. وصلنا.',
+  keys:['thank','keep','change','bye'], model:"Thank you. Keep the change."}
+]},
+{id:'pharmacy', name:'في الصيدلية', icon:'💊', lvl:'مبتدئ',
+ intro:'زورك ملتهب وعايز دوا من الصيدلية.',
+ turns:[
+ {t:"Good afternoon. How can I help you?", tr:'مساء الخير. أقدر أساعدك إزاي؟',
+  keys:['medicine','pain','prescription','need','throat','something'], model:"I need something for a sore throat."},
+ {t:"Do you have a prescription?", tr:'معاك روشتة؟',
+  keys:['no','yes','doctor','have'], model:"No, I do not. It is just a sore throat."},
+ {t:"Are you allergic to anything?", tr:'عندك حساسية من أي حاجة؟',
+  keys:['no','yes','allergy','allergic','penicillin'], model:"No, I am not allergic to anything."},
+ {t:"Take one tablet twice a day after food.", tr:'خد قرص مرتين في اليوم بعد الأكل.',
+  keys:['okay','ok','understand','twice','thank','got'], model:"One tablet twice a day after food. Got it."},
+ {t:"Anything else?", tr:'حاجة تانية؟',
+  keys:['no','yes','vitamin','thank','that is all'], model:"No, that is all. How much is it?"},
+ {t:"That is eighty pounds.", tr:'ده ٨٠ جنيه.',
+  keys:['here','card','cash','thank','pay'], model:"Here you are. Thank you."}
+]},
+{id:'network', name:'تعارف في مؤتمر', icon:'🤝', lvl:'متقدم',
+ intro:'واقف في مؤتمر طبي وحد بيسلم عليك. جرّب تتكلم عن شغلك.',
+ turns:[
+ {t:"Hi, I am Sara. Is this your first time at this conference?", tr:'أهلاً، أنا سارة. أول مرة تحضر المؤتمر ده؟',
+  keys:['yes','no','first','hi','hello'], model:"Hi Sara, I am Islam. Yes, it is my first time here."},
+ {t:"What do you do?", tr:'بتشتغل إيه؟',
+  keys:['dentist','surgeon','clinic','surgery','work','doctor'], model:"I am an oral surgeon. I work in a clinic in Egypt."},
+ {t:"Interesting. What brought you here?", tr:'جميل. إيه اللي جابك؟',
+  keys:['learn','research','talk','interest','improve','implants','meet'], model:"I came to learn about new implant techniques and to meet people."},
+ {t:"Are you presenting anything?", tr:'عندك حاجة بتقدمها؟',
+  keys:['no','yes','poster','talk','presentation'], model:"No, not this time. Maybe next year."},
+ {t:"There is a session on implants at four. You should come.", tr:'فيه جلسة عن الزرعات الساعة ٤. لازم تيجي.',
+  keys:['thank','yes','will','sure','sound'], model:"That sounds useful. I will be there."},
+ {t:"Let us exchange contacts.", tr:'خلينا نتبادل الأرقام.',
+  keys:['yes','sure','email','phone','whatsapp','contact'], model:"Sure. Can I have your email address?"}
+]},
+{id:'shop', name:'شراء هدوم', icon:'👕', lvl:'مبتدئ',
+ intro:'داخل محل هدوم وعايز قميص.',
+ turns:[
+ {t:"Can I help you find something?", tr:'أقدر أساعدك تلاقي حاجة؟',
+  keys:['shirt','jacket','looking','size','shoes','just'], model:"I am looking for a blue shirt."},
+ {t:"What size are you?", tr:'مقاسك إيه؟',
+  keys:['medium','large','small','size'], model:"Medium, please."},
+ {t:"Here you are. The fitting room is over there.", tr:'اتفضل. غرفة القياس هناك.',
+  keys:['thank','try','okay','ok'], model:"Thank you. I will try it on."},
+ {t:"How is it?", tr:'عامل إيه؟',
+  keys:['small','big','good','fits','tight','loose'], model:"It is a little tight. Do you have a large?"},
+ {t:"Yes, here you are. It is twenty percent off.", tr:'أيوه، اتفضل. عليه خصم ٢٠٪.',
+  keys:['good','take','okay','ok','price','how much'], model:"Great. I will take it. How much is it after the discount?"},
+ {t:"That is four hundred pounds.", tr:'ده ٤٠٠ جنيه.',
+  keys:['okay','ok','card','cash','thank','pay'], model:"That is fine. Can I pay by card?"}
+]}
+];
+
+const FREE = [
+ {q:"Tell me about your day so far.", ar:'احكيلي عن يومك لحد دلوقتي.'},
+ {q:"What did you do last weekend?", ar:'عملت إيه الويك إند اللي فات؟'},
+ {q:"Describe your clinic in three sentences.", ar:'اوصف عيادتك في ٣ جُمل.'},
+ {q:"What do you usually eat for breakfast?", ar:'بتفطر إيه عادةً؟'},
+ {q:"Why are you learning English?", ar:'بتتعلم إنجليزي ليه؟'},
+ {q:"Tell me about a difficult case you had.", ar:'احكيلي عن حالة صعبة قابلتك.'},
+ {q:"What will you do tomorrow?", ar:'هتعمل إيه بكرة؟'},
+ {q:"Describe the last trip you took.", ar:'اوصف آخر سفرية عملتها.'},
+ {q:"What is your favourite film and why?", ar:'إيه فيلمك المفضل وليه؟'},
+ {q:"How do you explain a treatment to a nervous patient?", ar:'بتشرح العلاج لمريض متوتر إزاي؟'},
+ {q:"What are your plans for next year?", ar:'خططك للسنة الجاية إيه؟'},
+ {q:"Describe a person you respect.", ar:'اوصف شخص بتحترمه.'},
+ {q:"What is the hardest part of your work?", ar:'أصعب حاجة في شغلك إيه؟'},
+ {q:"How do you relax after a long day?", ar:'بتريح إزاي بعد يوم طويل؟'},
+ {q:"Tell me about a book that helped you.", ar:'احكيلي عن كتاب ساعدك.'},
+ {q:"What would you do with an extra free day?", ar:'هتعمل إيه لو عندك يوم زيادة فاضي؟'},
+ {q:"Describe your city to a visitor.", ar:'اوصف مدينتك لزائر.'},
+ {q:"What is something new you learned this month?", ar:'إيه حاجة جديدة اتعلمتها الشهر ده؟'}
+];
+
+/* ============ app logic ============ */
+const KEY = 'english_daily_v1';
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.prototype.slice.call((r || document).querySelectorAll(s));
+const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+const LS = (function () {
+  try { localStorage.setItem('__probe', '1'); localStorage.removeItem('__probe'); return localStorage; } catch (e) { return null; }
+})();
+const MEM = {};
+
+const DEFAULT = () => ({
+  v: 1,
+  streak: { count: 0, last: null },
+  days: {},
+  words: {},
+  pron: {},
+  total: { words: 0, pron: 0, talks: 0 },
+  settings: { rate: 1, autoSpeak: true, showAr: true }
+});
+
+let S = DEFAULT();
+function loadS() {
+  try {
+    const raw = LS ? LS.getItem(KEY) : MEM[KEY];
+    if (!raw) return;
+    const parsed = JSON.parse(raw);
+    if (parsed && parsed.v === 1) S = Object.assign(DEFAULT(), parsed);
+  } catch (e) { /* start fresh */ }
+}
+function saveS() {
+  try {
+    const raw = JSON.stringify(S);
+    if (LS) LS.setItem(KEY, raw); else MEM[KEY] = raw;
+  } catch (e) { /* ignore */ }
+}
+loadS();
+
+/* ---------- date helpers ---------- */
+function dkey(d) {
+  const x = d || new Date();
+  return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0') + '-' + String(x.getDate()).padStart(2, '0');
+}
+function yesterdayKey() {
+  const y = new Date(); y.setDate(y.getDate() - 1); return dkey(y);
+}
+function day(k) {
+  if (!S.days[k]) S.days[k] = { w: 0, p: 0, t: 0 };
+  return S.days[k];
+}
+function touchDay(kind) {
+  const k = dkey();
+  const d = day(k);
+  d[kind] = (d[kind] || 0) + 1;
+  if (S.streak.last !== k) {
+    S.streak.count = (S.streak.last === yesterdayKey()) ? (S.streak.count || 0) + 1 : 1;
+    S.streak.last = k;
+  }
+  saveS();
+  paintStreak();
+}
+function paintStreak() { $('#streakNum').textContent = S.streak.count || 0; }
+
+const IC = {
+  mic: '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="9" y="2.8" width="6" height="11.2" rx="3"/><path d="M5.2 11.2a6.8 6.8 0 0 0 13.6 0"/><path d="M12 18v3.2"/></svg>',
+  stop: '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><rect x="6.5" y="6.5" width="11" height="11" rx="2.5"/></svg>',
+  play: '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M8 4.8v14.4L19.5 12z"/></svg>',
+  speaker: '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5.5 6.5 9.2H3.6v5.6h2.9L11 18.5z" fill="currentColor" stroke="none"/><path d="M15 9.2a4.2 4.2 0 0 1 0 5.6"/><path d="M17.8 6.2a8 8 0 0 1 0 11.6"/></svg>',
+  turtle: '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="13" r="6.2"/><path d="M12 6.8V4.2M6.5 9.5 4.4 8.2M17.5 9.5l2.1-1.3"/></svg>',
+  book: '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.8h5.5A2.5 2.5 0 0 1 12 7.3v12.2a2 2 0 0 0-2-2H4z"/><path d="M20 4.8h-5.5A2.5 2.5 0 0 0 12 7.3v12.2a2 2 0 0 1 2-2h6z"/></svg>',
+  chat: '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 12.2c0 4-3.8 7.2-8.5 7.2-1 0-2-.15-2.9-.42L4.5 20.5l1.2-3.4A6.9 6.9 0 0 1 3.5 12.2c0-4 3.8-7.2 8.5-7.2s8.5 3.2 8.5 7.2z"/></svg>'
+};
+let PLAYER = null;
+function playRec() {
+  if (!REC.url) return;
+  try {
+    if (PLAYER) { PLAYER.pause(); }
+    PLAYER = new Audio(REC.url);
+    PLAYER.play();
+  } catch (e) { }
+}
+
+/* ---------- speech ---------- */
+const synth = window.speechSynthesis || null;
+let VOICE = null;
+function pickVoice() {
+  if (!synth) return;
+  const vs = synth.getVoices() || [];
+  const en = vs.filter(v => /^en/i.test(v.lang));
+  const pref = ['en-GB', 'en-US', 'en-AU'];
+  for (let i = 0; i < pref.length; i++) {
+    const hit = en.find(v => v.lang.replace('_', '-').toLowerCase().indexOf(pref[i].toLowerCase()) === 0);
+    if (hit) { VOICE = hit; return; }
+  }
+  VOICE = en[0] || null;
+}
+if (synth) { pickVoice(); synth.onvoiceschanged = pickVoice; }
+
+function say(text, rate) {
+  if (!synth) return false;
+  try {
+    synth.cancel();
+    const u = new SpeechSynthesisUtterance(String(text));
+    u.lang = (VOICE && VOICE.lang) || 'en-US';
+    if (VOICE) u.voice = VOICE;
+    u.rate = rate || S.settings.rate || 1;
+    u.pitch = 1;
+    synth.speak(u);
+    return true;
+  } catch (e) { return false; }
+}
+
+/* ---------- recorder ---------- */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+let REC = { stream: null, rec: null, chunks: [], url: null, metrics: null, heard: '', busy: false, started: 0, asr: null, asrText: '' };
+
+function asrAvailable() { return !!SR; }
+function recAvailable() { return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder); }
+
+function freshRec() {
+  return { stream: null, rec: null, chunks: [], url: null, metrics: null, heard: '', busy: false, started: 0, asr: null, asrText: '', errorMsg: '' };
+}
+
+async function startRec(onDone) {
+  if (!recAvailable()) { onDone({ error: 'rec-unsupported' }); return; }
+  REC.busy = true;
+  REC.chunks = []; REC.asrText = ''; REC.heard = '';
+  try {
+    REC.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+  } catch (e) {
+    REC.busy = false;
+    onDone({ error: (e && e.name) || 'mic-failed' });
+    return;
+  }
+  let mime = '';
+  try { if (MediaRecorder.isTypeSupported('audio/webm')) mime = 'audio/webm'; } catch (e) { }
+  try {
+    REC.rec = mime ? new MediaRecorder(REC.stream, { mimeType: mime }) : new MediaRecorder(REC.stream);
+  } catch (e) {
+    REC.busy = false;
+    try { REC.stream.getTracks().forEach(t => t.stop()); } catch (e2) { }
+    onDone({ error: 'rec-failed' });
+    return;
+  }
+  REC.rec.ondataavailable = (ev) => { if (ev.data && ev.data.size) REC.chunks.push(ev.data); };
+  REC.rec.onstop = async () => {
+    try { REC.stream.getTracks().forEach(t => t.stop()); } catch (e) { }
+    const blob = new Blob(REC.chunks, { type: mime || 'audio/webm' });
+    if (REC.url) { try { URL.revokeObjectURL(REC.url); } catch (e) { } }
+    REC.url = URL.createObjectURL(blob);
+    REC.metrics = await analyse(blob);
+    REC.heard = REC.asrText || '';
+    REC.busy = false;
+    onDone({ url: REC.url, metrics: REC.metrics, heard: REC.heard });
+  };
+  REC.started = Date.now();
+  try { REC.rec.start(); } catch (e) { REC.busy = false; onDone({ error: 'rec-failed' }); return; }
+
+  if (SR) {
+    try {
+      const r = new SR();
+      r.lang = 'en-US'; r.continuous = true; r.interimResults = false; r.maxAlternatives = 3;
+      r.onresult = (ev) => {
+        let txt = '';
+        for (let i = ev.resultIndex; i < ev.results.length; i++) txt += ' ' + ev.results[i][0].transcript;
+        REC.asrText = (REC.asrText + ' ' + txt).trim();
+      };
+      r.onerror = () => { };
+      r.start();
+      REC.asr = r;
+    } catch (e) { REC.asr = null; }
+  }
+  return REC;
+}
+
+function stopRec() {
+  try { if (REC.rec && REC.rec.state !== 'inactive') REC.rec.stop(); } catch (e) { }
+  try { if (REC.asr) REC.asr.stop(); } catch (e) { }
+}
+
+function analyse(blob) {
+  return new Promise((resolve) => {
+    let ctx;
+    try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { resolve(null); return; }
+    const finish = (v) => { try { ctx.close(); } catch (e) { } resolve(v); };
+    const reader = new FileReader();
+    reader.onerror = () => finish(null);
+    reader.onload = () => {
+      ctx.decodeAudioData(reader.result, (buf) => {
+        try {
+          const sr = buf.sampleRate;
+          const data = buf.getChannelData(0);
+          const frame = Math.max(1, Math.round(sr * 0.02));
+          const rms = [];
+          for (let i = 0; i + frame <= data.length; i += frame) {
+            let sum = 0;
+            for (let j = 0; j < frame; j++) { const v = data[i + j]; sum += v * v; }
+            rms.push(Math.sqrt(sum / frame));
+          }
+          let peak = 0;
+          for (let i = 0; i < rms.length; i++) if (rms[i] > peak) peak = rms[i];
+          const thr = Math.max(0.012, peak * 0.16);
+          let speechFrames = 0, pauses = 0, run = 0, startedSpeech = false;
+          for (let i = 0; i < rms.length; i++) {
+            if (rms[i] >= thr) {
+              speechFrames++;
+              if (run >= 12) pauses++;
+              run = 0; startedSpeech = true;
+            } else if (startedSpeech) run++;
+          }
+          finish({
+            dur: Math.round(buf.duration * 10) / 10,
+            speech: Math.round((speechFrames * 0.02) * 10) / 10,
+            pauses: pauses,
+            peak: Math.round(peak * 100) / 100
+          });
+        } catch (e) { finish(null); }
+      }, () => finish(null));
+    };
+    reader.readAsArrayBuffer(blob);
+  });
+}
+
+/* word matching */
+function normWords(s) {
+  return String(s || '').toLowerCase().replace(/[^a-z0-9' ]+/g, ' ').split(/\s+/).filter(Boolean);
+}
+function lev(a, b) {
+  a = a || ''; b = b || '';
+  const m = a.length, n = b.length;
+  if (!m) return n; if (!n) return m;
+  let prev = [], cur = [];
+  for (let j = 0; j <= n; j++) prev[j] = j;
+  for (let i = 1; i <= m; i++) {
+    cur[0] = i;
+    for (let j = 1; j <= n; j++) {
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    }
+    prev = cur.slice();
+  }
+  return prev[n];
+}
+function compareWords(target, heard) {
+  const tw = normWords(target);
+  const hw = normWords(heard);
+  const used = [];
+  return tw.map((w) => {
+    let best = 99;
+    for (let i = 0; i < hw.length; i++) {
+      if (used.indexOf(i) >= 0) continue;
+      const d = lev(w, hw[i]);
+      if (d < best) best = d;
+    }
+    const ok = best <= (w.length > 5 ? 2 : 1);
+    if (ok) {
+      let bi = -1, bd = 99;
+      for (let i = 0; i < hw.length; i++) {
+        if (used.indexOf(i) >= 0) continue;
+        const d = lev(w, hw[i]);
+        if (d < bd) { bd = d; bi = i; }
+      }
+      if (bi >= 0) used.push(bi);
+    }
+    return { w: w, ok: ok };
+  });
+}
+
+/* ---------- SRS ---------- */
+const BOX_DAYS = [0, 1, 2, 4, 8, 16];
+function wordKey(deckId, en) { return deckId + '::' + en; }
+function wordState(deckId, en) {
+  const k = wordKey(deckId, en);
+  if (!S.words[k]) S.words[k] = { box: 0, due: 0, seen: 0, ok: 0, no: 0 };
+  return S.words[k];
+}
+function reviewWord(deckId, en, correct) {
+  const st = wordState(deckId, en);
+  st.seen++;
+  if (correct) { st.ok++; st.box = Math.min(5, (st.box || 0) + 1); }
+  else { st.no++; st.box = 1; }
+  const days = BOX_DAYS[st.box] || 0;
+  st.due = Date.now() + days * 86400000;
+  S.total.words = (S.total.words || 0) + 1;
+  touchDay('w');
+  saveS();
+}
+function allWords() {
+  const out = [];
+  DECKS.forEach(d => d.items.forEach(it => out.push({ deck: d, item: it })));
+  return out;
+}
+function dueWords(limit) {
+  const now = Date.now();
+  const out = allWords().filter(x => {
+    const st = S.words[wordKey(x.deck.id, x.item.en)];
+    return st && st.seen > 0 && st.due <= now;
+  });
+  out.sort((a, b) => {
+    const A = S.words[wordKey(a.deck.id, a.item.en)], B = S.words[wordKey(b.deck.id, b.item.en)];
+    return A.due - B.due;
+  });
+  return limit ? out.slice(0, limit) : out;
+}
+function newWords(limit) {
+  const out = allWords().filter(x => !S.words[wordKey(x.deck.id, x.item.en)] || S.words[wordKey(x.deck.id, x.item.en)].seen === 0);
+  return limit ? out.slice(0, limit) : out;
+}
+function deckStats(deck) {
+  let known = 0, seen = 0;
+  deck.items.forEach(it => {
+    const st = S.words[wordKey(deck.id, it.en)];
+    if (st && st.seen > 0) { seen++; if (st.box >= 3) known++; }
+  });
+  return { total: deck.items.length, seen: seen, known: known };
+}
+
+/* ---------- navigation ---------- */
+let TAB = 'today';
+function go(tab) {
+  TAB = tab;
+  $$('.tab').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
+  $$('.screen').forEach(s => s.classList.toggle('on', s.id === 'scr-' + tab));
+  if (tab === 'today') renderToday();
+  if (tab === 'sound') renderSound();
+  if (tab === 'talk') renderTalk();
+  if (tab === 'words') renderWords();
+  window.scrollTo(0, 0);
+}
+$$('.tab').forEach(b => b.addEventListener('click', () => go(b.dataset.tab)));
+
+/* ---------- TODAY ---------- */
+function tipOfDay() {
+  const tips = [
+    'اتكلم بصوت عالي ولو لوحدك. العضلة اللي بتتكلم لازم تتدرب، مش الودان بس.',
+    'متحاولش تنطق كل حرف لوحده. الكلمة بتتقال ككتلة واحدة.',
+    'الغلط في النطق عادي. اللي مش عادي إنك تسكت.',
+    'اسمع الجملة ٣ مرات، بعدين قولها من غير ما تبص.',
+    'ابدأ بطيء، وبعدين زوّد السرعة لحد الطبيعي.',
+    'سجّل نفسك واسمع. ودنك هتلقط اللي مش هتلقطه وانت بتتكلم.',
+    'كلمة جديدة النهاردة أحسن من ٢٠ كلمة بكرة.',
+    'لو نسيت كلمة في المحادثة، لف حولها. متسكتش.'
+  ];
+  const i = Math.floor(Date.now() / 86400000) % tips.length;
+  return tips[i];
+}
+function renderToday() {
+  const k = dkey();
+  const d = S.days[k] || { w: 0, p: 0, t: 0 };
+  const due = dueWords().length;
+  const fresh = newWords(10).length;
+  const wotd = allWords()[Math.floor(Date.now() / 86400000) % allWords().length];
+  const doneToday = (d.w || 0) + (d.p || 0) + (d.t || 0);
+  const goal = 12;
+  const pct = Math.min(100, Math.round((doneToday / goal) * 100));
+
+  $('#scr-today').innerHTML = `
+  <div class="card">
+    <div class="row between">
+      <div>
+        <div class="label">خطة النهاردة</div>
+        <div class="h2">${doneToday === 0 ? 'يلا نبدأ ٥ دقايق' : 'شغل حلو النهاردة'}</div>
+      </div>
+      <div class="pill">${doneToday} / ${goal}</div>
+    </div>
+    <div class="bar mt"><i style="width:${pct}%"></i></div>
+    <div class="muted mt6">${d.w || 0} كلمة · ${d.p || 0} تدريب نطق · ${d.t || 0} محادثة</div>
+  </div>
+
+  <div class="plan">
+    <button class="plan-item" data-act="go" data-tab="words">
+      <span class="icobadge">${IC.book}</span>
+      <span><span class="t">${due ? due + ' كلمة مستنية مراجعة' : '١٠ كلمات جديدة'}</span><br><span class="d">${due ? 'راجعها قبل ما تنسى' : fresh + ' كلمة متاحة لسه'}</span></span>
+      <span class="go">ابدأ ›</span>
+    </button>
+    <button class="plan-item" data-act="go" data-tab="sound">
+      <span class="icobadge">${IC.mic}</span>
+      <span><span class="t">تدريب نطق</span><br><span class="d">اسمع، سجّل، قارن</span></span>
+      <span class="go">افتح ›</span>
+    </button>
+    <button class="plan-item" data-act="go" data-tab="talk">
+      <span class="icobadge">${IC.chat}</span>
+      <span><span class="t">محادثة مع المدرّب</span><br><span class="d">${SCEN.length} موقف جاهز</span></span>
+      <span class="go">اتكلم ›</span>
+    </button>
+  </div>
+
+  <div class="card mt">
+    <div class="label">كلمة النهاردة</div>
+    <div class="row between">
+      <div>
+        <div class="h2 en">${esc(wotd.item.en)}</div>
+        <div class="muted">${esc(wotd.item.ar)}</div>
+      </div>
+      <button class="roundbtn" data-act="say" data-text="${esc(wotd.item.en)}">${IC.speaker}</button>
+    </div>
+    <div class="ex en mt6" style="font-size:13.5px;color:var(--ink2)">${esc(wotd.item.ex)}</div>
+  </div>
+
+  <div class="card flat">
+    <div class="label">نصيحة</div>
+    <div class="small">${esc(tipOfDay())}</div>
+  </div>
+
+  <div class="card flat">
+    <div class="row between">
+      <div><div class="h3">إجمالي تقدمك</div><div class="muted">${(S.total.words || 0)} مراجعة كلمة · ${(S.total.pron || 0)} تدريب نطق · ${(S.total.talks || 0)} محادثة</div></div>
+      <button class="btn sm" data-act="settings">⚙️</button>
+    </div>
+  </div>
+  <div id="settingsBox"></div>`;
+  paintStreak();
+}
+
+/* ---------- SOUND ---------- */
+let SND = { group: 0, idx: 0 };
+function renderSound() {
+  const g = PRON[SND.group];
+  const it = g.items[SND.idx] || g.items[0];
+  const st = S.pron[it.w] || {};
+  const words = compareWords(it.w, REC.heard || '');
+  const m = REC.metrics;
+  let feedback = '';
+  if (REC.errorMsg) {
+    feedback = `<div class="feedback warn">${esc(REC.errorMsg)}</div>`;
+  } else if (m) {
+    const tw = normWords(it.w).length;
+    const wpm = m.speech > 0.4 ? Math.round((tw / m.speech) * 60) : 0;
+    let cls = 'good', msg = 'تسجيل واضح. قارن بنفسك: اسمع النموذج وبعدين تسجيلك.';
+    if (m.peak < 0.03) { cls = 'warn'; msg = 'الصوت واطي. قرّب الموبايل من بقك واتكلم أوضح.'; }
+    else if (tw >= 4 && wpm > 0 && wpm < 80) { cls = 'warn'; msg = 'كلامك بطيء (' + wpm + ' كلمة/دقيقة). جرّب تقرأها أسرع شوية وفي نفس واحد.'; }
+    else if (tw >= 4 && wpm > 190) { cls = 'warn'; msg = 'كلامك سريع (' + wpm + ' كلمة/دقيقة). اهدى، النطق الواضح أهم من السرعة.'; }
+    else if (tw >= 4 && m.pauses > 2) { cls = 'warn'; msg = 'فيه ' + m.pauses + ' وقفات. جرّب توصّل الجملة من غير ما تقطع.'; }
+    feedback = `<div class="feedback ${cls}">${msg}</div>
+      <div class="metrics">
+        <div class="metric"><div class="v">${m.dur}s</div><div class="k">مدة التسجيل</div></div>
+        <div class="metric"><div class="v">${m.speech}s</div><div class="k">وقت الكلام</div></div>
+        <div class="metric"><div class="v">${tw >= 4 ? (wpm || '-') : m.pauses}</div><div class="k">${tw >= 4 ? 'كلمة/دقيقة' : 'وقفات'}</div></div>
+      </div>`;
+  }
+
+  let wordRow = '';
+  if (words.length && REC.heard) {
+    wordRow = '<div class="feedback ' + (words.every(w => w.ok) ? 'good' : 'warn') + '">التعرف على الكلام سمع: <span class="en">' + esc(REC.heard) + '</span><br>' +
+      words.map(w => '<span class="en" style="font-weight:700;color:' + (w.ok ? '#0a5346' : '#8c2a20') + '">' + esc(w.w) + '</span>').join(' ') + '</div>';
+  }
+
+  $('#scr-sound').innerHTML = `
+  <div class="row" style="gap:6px;overflow-x:auto;padding-bottom:8px;-webkit-overflow-scrolling:touch">
+    ${PRON.map((p, i) => `<button class="chip ${i === SND.group ? 'on' : ''}" data-act="sndgroup" data-i="${i}" style="white-space:nowrap">${esc(p.name)}</button>`).join('')}
+  </div>
+
+  <div class="card">
+    <div class="row between">
+      <div class="label">${esc(g.name)}</div>
+      <div class="muted small"><span dir="ltr">${SND.idx + 1} / ${g.items.length}</span></div>
+    </div>
+    <div class="target">
+      <div class="word en">${esc(it.w)}</div>
+      <div class="say">${esc(it.say || '')}</div>
+      ${st.ok ? '<div class="pill mt6">✅ اتدربت قبل كده</div>' : ''}
+    </div>
+    <div class="recwrap">
+      <button class="roundbtn" data-act="say" data-text="${esc(it.w)}" data-rate="0.9">${IC.speaker}</button>
+      <button class="rec ${REC.busy ? 'recording' : ''}" data-act="rec">
+        <span class="ic">${REC.busy ? IC.stop : IC.mic}</span>
+        <span>${REC.busy ? 'وقّف' : 'سجّل'}</span>
+      </button>
+      <button class="roundbtn" data-act="say" data-text="${esc(it.w)}" data-rate="0.6">${IC.turtle}</button>
+    </div>
+    ${REC.url ? `<div class="row" style="justify-content:center;gap:8px">
+      <button class="btn sm soft" data-act="playrec">${IC.play} اسمع تسجيلك</button>
+      <button class="btn sm" data-act="say" data-text="${esc(it.w)}">${IC.speaker} اسمع النموذج</button>
+    </div>` : ''}
+    ${it.tip ? `<div class="tip"><b>نصيحة:</b> ${esc(it.tip)}</div>` : ''}
+    ${g.tip ? `<div class="tip" style="background:#f1eeea;color:#4a4441">${esc(g.tip)}</div>` : ''}
+    ${feedback}
+    ${wordRow}
+    <div class="row mt" style="gap:8px">
+      <button class="btn sm" data-act="sndprev">‹ السابق</button>
+      <button class="btn sm soft" data-act="sndok">نطقتها صح</button>
+      <button class="btn sm" data-act="sndnext">التالي ›</button>
+    </div>
+    ${SR ? '' : '<div class="muted small mt">المتصفح ده مش بيدعم التعرف على الكلام، فهنعتمد على السمع والمقارنة. سجّل واسمع نفسك ورا النموذج.'}</div>'}
+  </div>
+
+  <div class="card flat">
+    <div class="h3">إزاي تتدرب صح</div>
+    <div class="small muted mt6">١. اسمع الكلمة (🔊). ٢. اسمعها بطيء (🐢). ٣. سجّل وانت بتقولها. ٤. اسمع تسجيلك. ٥. لو مش زي النموذج، جرّب تاني.</div>
+  </div>`;
+}
+
+/* ---------- TALK ---------- */
+let TALK = { id: null, idx: 0, msgs: [], matched: 0, tries: 0, hint: null, done: false };
+function renderTalk() {
+  if (!TALK.id) {
+    $('#scr-talk').innerHTML = `
+    <div class="card">
+      <div class="label">محادثة</div>
+      <div class="h2">اختار موقف واتكلم</div>
+      <div class="muted mt6">المدرّب هيسألك، وانت ترد بكتابة أو بصوتك. لو الرد ناقص، هيوريك رد أحسن تجربه.</div>
+    </div>
+    ${SCEN.map((s, i) => `<button class="plan-item" data-act="scen" data-id="${s.id}" style="margin-bottom:10px">
+      <span class="numbadge">${i + 1}</span>
+      <span><span class="t">${esc(s.name)}</span><br><span class="d">${s.turns.length} أسئلة · ${esc(s.lvl)}</span></span>
+      <span class="go">›</span>
+    </button>`).join('')}
+    <div class="card flat mt">
+      <div class="h3">كلام حر</div>
+      <div class="muted small mt6">سؤال مفتوح، وانت تتكلم ٣٠ ثانية من غير توقف.</div>
+      <button class="btn soft mt" data-act="free">ابدأ كلام حر</button>
+    </div>`;
+    return;
+  }
+  const sc = SCEN.find(x => x.id === TALK.id);
+  if (!sc) { TALK.id = null; renderTalk(); return; }
+  if (TALK.free) return renderFree(sc);
+
+  const turn = sc.turns[TALK.idx];
+  const pct = Math.round((TALK.idx / sc.turns.length) * 100);
+  const msgs = TALK.msgs.map(m => `<div class="msg ${m.role}">
+      <span class="en">${esc(m.text)}</span>
+      ${m.tr && S.settings.showAr ? `<span class="tr">${esc(m.tr)}</span>` : ''}
+      ${m.role === 'tutor' ? `<button class="saybtn" data-act="say" data-text="${esc(m.text)}">${IC.speaker} اسمع</button>` : ''}
+    </div>`).join('');
+
+  $('#scr-talk').innerHTML = `
+  <div class="row between" style="margin-bottom:8px">
+    <button class="btn sm ghost" data-act="scenback">‹ كل المواقف</button>
+    <div class="muted small">${esc(sc.name)} · <span dir="ltr">${Math.min(TALK.idx + 1, sc.turns.length)} / ${sc.turns.length}</span></div>
+  </div>
+  <div class="bar" style="margin-bottom:12px"><i style="width:${pct}%"></i></div>
+  <div class="chat">${msgs}</div>
+  ${TALK.done ? `<div class="card">
+      <div class="h2">خلصت الموقف 👏</div>
+      <div class="muted mt6">ردود سليمة: ${TALK.matched} من ${sc.turns.length}</div>
+      <div class="row mt" style="gap:8px">
+        <button class="btn soft" data-act="scenrestart">أعد من الأول</button>
+        <button class="btn" data-act="scenback">موقف تاني</button>
+      </div>
+    </div>` : `
+  ${TALK.hint ? `<div class="hintbox">
+      <div>الرد محتاج شوية كلمات زيادة. جرّب تقول حاجة زي:</div>
+      <div class="model en">${esc(TALK.hint)}</div>
+      <button class="btn sm soft mt" data-act="say" data-text="${esc(TALK.hint)}">${IC.speaker} اسمع الرد</button>
+    </div>` : ''}
+  <div class="inputbar">
+    <button class="roundbtn" data-act="talkrec" title="اتكلم">${REC.busy ? IC.stop : IC.mic}</button>
+    <textarea id="talkInput" rows="1" placeholder="اكتب ردك بالإنجليزي…" class="en"></textarea>
+    <button class="btn primary" data-act="send">إرسال</button>
+  </div>
+  <div class="row mt6" style="gap:8px">
+    <button class="btn sm ghost" data-act="talkhint">عايز مساعدة؟</button>
+    <button class="btn sm ghost" data-act="say" data-text="${esc(turn.t)}">${IC.speaker} أعد السؤال</button>
+  </div>`}`;
+
+  const ta = $('#talkInput');
+  if (ta) {
+    ta.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendTalk(); }
+    });
+    try { ta.focus(); } catch (e) { }
+  }
+}
+
+function renderFree(sc) {
+  const q = FREE[TALK.idx % FREE.length];
+  $('#scr-talk').innerHTML = `
+  <div class="row between" style="margin-bottom:8px">
+    <button class="btn sm ghost" data-act="scenback">‹ رجوع</button>
+    <div class="muted small">كلام حر · <span dir="ltr">${TALK.idx + 1} / ${FREE.length}</span></div>
+  </div>
+  <div class="card">
+    <div class="label">السؤال</div>
+    <div class="h2 en" style="direction:ltr;text-align:left">${esc(q.q)}</div>
+    <div class="muted mt6">${esc(q.ar)}</div>
+    <div class="row mt" style="gap:8px">
+      <button class="btn sm soft" data-act="say" data-text="${esc(q.q)}">${IC.speaker} اسمع</button>
+      <button class="btn sm" data-act="freenext">سؤال تاني ›</button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="label">اتكلم ٣٠ ثانية</div>
+    <div class="recwrap">
+      <button class="rec ${REC.busy ? 'recording' : ''}" data-act="rec"><span class="ic">${REC.busy ? IC.stop : IC.mic}</span><span>${REC.busy ? 'وقّف' : 'سجّل'}</span></button>
+    </div>
+    ${REC.url ? `<button class="btn sm soft" data-act="playrec">${IC.play} اسمع تسجيلك</button>` : ''}
+    ${REC.metrics ? `<div class="metrics">
+      <div class="metric"><div class="v">${REC.metrics.dur}s</div><div class="k">مدة</div></div>
+      <div class="metric"><div class="v">${REC.metrics.speech}s</div><div class="k">كلام</div></div>
+      <div class="metric"><div class="v">${REC.metrics.pauses}</div><div class="k">وقفات</div></div>
+    </div>` : ''}
+    <div class="muted small mt">الهدف: تتكلم من غير وقفات طويلة. لو وقفت، كمّل بأي كلمة بسيطة زي well أو let me think.</div>
+  </div>
+  <div class="card flat">
+    <div class="h3">عبارات تنفع</div>
+    <div class="small muted mt6 en" style="direction:ltr;text-align:left">Well, let me think… · The thing is… · For example… · That is why… · In my opinion…</div>
+  </div>`;
+}
+
+function openScenario(id) {
+  const sc = SCEN.find(x => x.id === id);
+  if (!sc) return;
+  TALK = { id: id, idx: 0, msgs: [{ role: 'tutor', text: sc.turns[0].t, tr: sc.turns[0].tr }], matched: 0, tries: 0, hint: null, done: false, free: false };
+  REC = freshRec();
+  renderTalk();
+  if (S.settings.autoSpeak) setTimeout(() => say(sc.turns[0].t), 350);
+}
+
+function sendTalk() {
+  const ta = $('#talkInput');
+  if (!ta) return;
+  const text = (ta.value || '').trim();
+  if (!text) return;
+  const sc = SCEN.find(x => x.id === TALK.id);
+  const turn = sc.turns[TALK.idx];
+  const low = ' ' + normWords(text).join(' ') + ' ';
+  const hit = (turn.keys || []).some(k => low.indexOf(' ' + k.toLowerCase() + ' ') >= 0 || low.indexOf(k.toLowerCase()) >= 0);
+  TALK.msgs.push({ role: 'me', text: text });
+  if (hit) {
+    TALK.matched++;
+    TALK.hint = null;
+    TALK.idx++;
+    if (TALK.idx < sc.turns.length) {
+      TALK.msgs.push({ role: 'tutor', text: sc.turns[TALK.idx].t, tr: sc.turns[TALK.idx].tr });
+    } else {
+      TALK.done = true;
+      S.total.talks = (S.total.talks || 0) + 1;
+      touchDay('t');
+    }
+  } else {
+    TALK.tries++;
+    TALK.hint = turn.model;
+    if (TALK.tries % 3 === 0 && TALK.idx < sc.turns.length - 1) {
+      // after three tries, move on but keep the lesson
+      TALK.idx++;
+      TALK.msgs.push({ role: 'tutor', text: sc.turns[TALK.idx].t, tr: sc.turns[TALK.idx].tr });
+      TALK.hint = null;
+    }
+  }
+  renderTalk();
+  const last = TALK.msgs[TALK.msgs.length - 1];
+  if (S.settings.autoSpeak && last.role === 'tutor') setTimeout(() => say(last.text), 250);
+}
+
+/* ---------- WORDS ---------- */
+let W = { view: 'decks', deck: null, mode: 'study', q: null, done: 0, right: 0, queue: [] };
+function renderWords() {
+  if (W.view === 'decks') return renderDecks();
+  if (W.view === 'deck') return renderDeck();
+  if (W.view === 'study') return renderStudy();
+  if (W.view === 'quiz') return renderQuiz();
+  if (W.view === 'review') return renderReviewIntro();
+}
+
+function renderDecks() {
+  const due = dueWords().length;
+  const fresh = newWords().length;
+  $('#scr-words').innerHTML = `
+  <div class="card">
+    <div class="row between">
+      <div><div class="label">الكلمات</div><div class="h2">${due ? 'فيه ' + due + ' كلمة مستنياك' : 'كل حاجة متظبطة'}</div></div>
+      <div class="pill ${due ? '' : 'grey'}">${due ? due + ' مراجعة' : 'مفيش مراجعة'}</div>
+    </div>
+    <div class="row mt" style="gap:8px">
+      <button class="btn primary" data-act="review">${due ? 'راجع النهاردة' : 'كلمات جديدة'}</button>
+      <button class="btn" data-act="quizall">اختبار سريع</button>
+    </div>
+    <div class="muted small mt6">${fresh} كلمة متاحة لسه</div>
+  </div>
+  <div class="card" style="padding:6px 0">
+    ${DECKS.map(d => {
+      const st = deckStats(d);
+      return `<button class="deck" data-act="deck" data-id="${d.id}">
+        <span class="numbadge" style="width:34px;height:34px;font-size:13px">${st.known}</span>
+        <span><span class="nm">${esc(d.name)}</span><br><span class="st">${st.known} متقنة · ${st.seen} اتدرست</span></span>
+        <span class="num">${st.total}</span>
+      </button>`;
+    }).join('')}
+  </div>`;
+}
+
+function renderDeck() {
+  const d = DECKS.find(x => x.id === W.deck);
+  if (!d) { W.view = 'decks'; return renderWords(); }
+  const st = deckStats(d);
+  $('#scr-words').innerHTML = `
+  <div class="row between" style="margin-bottom:10px">
+    <button class="btn sm ghost" data-act="decks">‹ كل الكلمات</button>
+    <div class="muted small"><span dir="ltr">${st.known} / ${st.total}</span> متقنة</div>
+  </div>
+  <div class="card">
+    <div class="row between">
+      <div><div class="label">كلمات</div><div class="h2">${esc(d.name)}</div></div>
+    </div>
+    <div class="bar mt"><i style="width:${Math.round((st.known / st.total) * 100)}%"></i></div>
+    <div class="row mt" style="gap:8px">
+      <button class="btn primary" data-act="deckstudy" data-id="${d.id}">ادرس الكلمات</button>
+      <button class="btn" data-act="deckquiz" data-id="${d.id}">اختبار</button>
+    </div>
+  </div>
+  <div class="card" style="padding:6px 0">
+    ${d.items.map(it => {
+      const w = S.words[wordKey(d.id, it.en)] || {};
+      const mark = w.seen ? (w.box >= 3 ? '✅' : '🟡') : '';
+      return `<div class="deck" style="cursor:default">
+        <span style="font-size:15px">${mark}</span>
+        <span><span class="nm en">${esc(it.en)}</span><br><span class="st">${esc(it.ar)}</span></span>
+        <button class="roundbtn" data-act="say" data-text="${esc(it.en)}" style="margin-inline-start:auto;width:40px;height:40px">${IC.speaker}</button>
+      </div>`;
+    }).join('')}
+  </div>`;
+}
+
+function buildQueue(list, limit) {
+  const q = list.slice(0, limit || 12);
+  for (let i = q.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = q[i]; q[i] = q[j]; q[j] = t; }
+  return q;
+}
+
+function renderStudy() {
+  const q = W.queue;
+  if (!q.length) {
+    $('#scr-words').innerHTML = `<div class="card center">
+      <div class="h2">خلصت الجلسة ✅</div>
+      <div class="muted mt6">${W.done} كلمة في الجلسة دي · ${W.right} عرفتها</div>
+      <div class="row mt" style="justify-content:center;gap:8px">
+        <button class="btn primary" data-act="decks">رجوع للكلمات</button>
+        <button class="btn" data-act="review">مراجعة تاني</button>
+      </div></div>`;
+    return;
+  }
+  const cur = q[0];
+  const st = S.words[wordKey(cur.deck.id, cur.item.en)] || {};
+  $('#scr-words').innerHTML = `
+  <div class="row between" style="margin-bottom:10px">
+    <button class="btn sm ghost" data-act="decks">‹ خروج</button>
+    <div class="muted small"><span dir="ltr">${W.done} / ${W.done + q.length}</span> · ${W.right} صح</div>
+  </div>
+  <div class="wordcard">
+    <div class="w en">${esc(cur.item.en)}</div>
+    ${W.reveal ? `<div class="a">${esc(cur.item.ar)}</div><div class="ex">${esc(cur.item.ex)}</div>` : `<div class="muted small" style="margin-top:10px">${st.seen ? 'شوفتها قبل كده' : 'كلمة جديدة'} · افتكر معناها</div>`}
+    <div class="row mt" style="justify-content:center;gap:10px">
+      <button class="roundbtn" data-act="say" data-text="${esc(cur.item.en)}">${IC.speaker}</button>
+      <button class="roundbtn" data-act="say" data-text="${esc(cur.item.ex)}">${IC.book}</button>
+    </div>
+  </div>
+  ${W.reveal ? `<div class="row" style="gap:8px">
+      <button class="btn primary wide" data-act="known">عرفتها ✅</button>
+      <button class="btn wide" data-act="unknown">مش متأكد</button>
+    </div>` : `<button class="btn primary wide" data-act="reveal">اعرض المعنى</button>`}`;
+}
+
+function renderQuiz() {
+  if (!W.q) return renderDecks();
+  const q = W.q;
+  const answered = W.answered;
+  $('#scr-words').innerHTML = `
+  <div class="row between" style="margin-bottom:10px">
+    <button class="btn sm ghost" data-act="decks">‹ خروج</button>
+    <div class="muted small"><span dir="ltr">${W.done} / ${W.done + W.queue.length}</span> · ${W.right} صح</div>
+  </div>
+  <div class="card">
+    <div class="label">${q.dir === 'en2ar' ? 'معنى الكلمة' : 'الكلمة الإنجليزية'}</div>
+    <div class="row between">
+      <div class="h2 ${q.dir === 'en2ar' ? 'en' : ''}" style="font-size:24px">${esc(q.prompt)}</div>
+      ${q.dir === 'en2ar' ? `<button class="roundbtn" data-act="say" data-text="${esc(q.prompt)}">${IC.speaker}</button>` : ''}
+    </div>
+    <div class="mt">
+      ${q.options.map((o, i) => {
+    let cls = 'opt' + (q.dir === 'ar2en' ? ' ltr' : '');
+    if (answered != null) {
+      if (i === q.answer) cls += ' correct';
+      else if (i === answered) cls += ' wrong';
+    }
+    return `<button class="${cls}" data-act="answer" data-i="${i}" ${answered != null ? 'disabled' : ''}>${esc(o)}</button>`;
+  }).join('')}
+    </div>
+    ${answered != null ? `<div class="feedback ${answered === q.answer ? 'good' : 'bad'}">${answered === q.answer ? 'صح ✅' : 'الصح: ' + esc(q.options[q.answer])}</div>
+      <button class="btn primary wide mt" data-act="nextq">التالي ›</button>` : ''}
+  </div>`;
+}
+
+function makeQuestion(item, deck, dir) {
+  const pool = deck.items.filter(x => x.en !== item.en);
+  const opts = [dir === 'en2ar' ? item.ar : item.en];
+  while (opts.length < 4 && pool.length) {
+    const pick = pool.splice(Math.floor(Math.random() * pool.length), 1)[0];
+    const val = dir === 'en2ar' ? pick.ar : pick.en;
+    if (opts.indexOf(val) < 0) opts.push(val);
+  }
+  for (let i = opts.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = opts[i]; opts[i] = opts[j]; opts[j] = t; }
+  return {
+    prompt: dir === 'en2ar' ? item.en : item.ar,
+    options: opts,
+    answer: opts.indexOf(dir === 'en2ar' ? item.ar : item.en),
+    dir: dir,
+    deck: deck,
+    item: item
+  };
+}
+
+function nextQuestion() {
+  W.answered = null;
+  if (!W.queue.length) { W.q = null; renderWords(); return; }
+  const cur = W.queue[0];
+  const dir = Math.random() < 0.5 ? 'en2ar' : 'ar2en';
+  W.q = makeQuestion(cur.item, cur.deck, dir);
+  renderQuiz();
+}
+
+/* ---------- actions ---------- */
+document.addEventListener('click', function (e) {
+  const t = e.target.closest('[data-act]');
+  if (!t) return;
+  const act = t.dataset.act;
+
+  if (act === 'go') { go(t.dataset.tab); return; }
+  if (act === 'playrec') { playRec(); return; }
+  if (act === 'say') { say(t.dataset.text, t.dataset.rate ? parseFloat(t.dataset.rate) : null); return; }
+  if (act === 'settings') { toggleSettings(); return; }
+
+  /* sound */
+  if (act === 'sndgroup') { SND.group = parseInt(t.dataset.i, 10) || 0; SND.idx = 0; REC = freshRec(); renderSound(); return; }
+  if (act === 'sndnext') { SND.idx = (SND.idx + 1) % PRON[SND.group].items.length; REC = freshRec(); renderSound(); return; }
+  if (act === 'sndprev') { SND.idx = (SND.idx - 1 + PRON[SND.group].items.length) % PRON[SND.group].items.length; REC = freshRec(); renderSound(); return; }
+  if (act === 'sndok') {
+    const it = PRON[SND.group].items[SND.idx];
+    S.pron[it.w] = { ok: true, at: Date.now() };
+    S.total.pron = (S.total.pron || 0) + 1;
+    touchDay('p'); saveS();
+    SND.idx = (SND.idx + 1) % PRON[SND.group].items.length;
+    REC = freshRec();
+    renderSound();
+    return;
+  }
+  if (act === 'rec') {
+    if (REC.busy) { stopRec(); return; }
+    REC = freshRec();
+    startRec(function (res) {
+      if (res && res.error) {
+        REC.busy = false;
+        REC.errorMsg = res.error === 'rec-unsupported'
+          ? 'المتصفح ده مش بيدعم التسجيل. جرّب تفتح الرابط في متصفح تاني (Chrome أو Huawei Browser).'
+          : res.error === 'NotAllowedError' || res.error === 'SecurityError'
+            ? 'الميكروفون مقفول. لازم تسمح للموقع باستخدام الميكروفون من إعدادات المتصفح، وبعدين جرّب تاني.'
+            : 'مش قادر أوصل للميكروفون (' + res.error + ').';
+        renderSoundOrTalk();
+        return;
+      }
+      REC.errorMsg = '';
+      renderSoundOrTalk();
+    });
+    renderSoundOrTalk();
+    return;
+  }
+
+  /* talk */
+  if (act === 'scen') { openScenario(t.dataset.id); return; }
+  if (act === 'scenback') { TALK = { id: null, idx: 0, msgs: [], matched: 0, tries: 0, hint: null, done: false }; renderTalk(); return; }
+  if (act === 'scenrestart') { openScenario(TALK.id); return; }
+  if (act === 'send') { sendTalk(); return; }
+  if (act === 'talkhint') {
+    const sc = SCEN.find(x => x.id === TALK.id);
+    if (sc) { TALK.hint = sc.turns[Math.min(TALK.idx, sc.turns.length - 1)].model; renderTalk(); }
+    return;
+  }
+  if (act === 'talkrec') {
+    if (REC.busy) { stopRec(); return; }
+    REC = freshRec();
+    startRec(function (res) {
+      if (res && res.error) { REC.busy = false; REC.errorMsg = 'الميك مش متاح'; renderTalk(); return; }
+      REC.busy = false;
+      const ta = $('#talkInput');
+      if (ta && REC.heard) { ta.value = (ta.value ? ta.value + ' ' : '') + REC.heard; }
+      renderTalk();
+      if (!REC.heard) {
+        const box = $('#scr-talk');
+        if (box) box.insertAdjacentHTML('afterbegin', '<div class="feedback warn">التعرف على الكلام مش متاح هنا. اكتب ردك بالكلام، أو سجّل واسمع نفسك في تبويب النطق.</div>');
+      }
+    });
+    renderTalk();
+    return;
+  }
+  if (act === 'free') { TALK = { id: 'free', free: true, idx: 0, msgs: [], matched: 0, tries: 0, hint: null, done: false }; renderTalk(); return; }
+  if (act === 'freenext') { TALK.idx = (TALK.idx + 1) % FREE.length; renderTalk(); return; }
+
+  /* words */
+  if (act === 'decks') { W.view = 'decks'; renderWords(); return; }
+  if (act === 'deck') { W.view = 'deck'; W.deck = t.dataset.id; renderWords(); return; }
+  if (act === 'review') {
+    const list = dueWords().length ? dueWords() : newWords(12);
+    W.queue = buildQueue(list, 12); W.done = 0; W.right = 0; W.reveal = false; W.view = 'study';
+    renderWords(); return;
+  }
+  if (act === 'deckstudy') {
+    const d = DECKS.find(x => x.id === t.dataset.id);
+    W.queue = buildQueue(d.items.map(it => ({ deck: d, item: it })), 20); W.done = 0; W.right = 0; W.reveal = false; W.view = 'study';
+    renderWords(); return;
+  }
+  if (act === 'deckquiz') {
+    const d = DECKS.find(x => x.id === t.dataset.id);
+    W.queue = buildQueue(d.items.map(it => ({ deck: d, item: it })), 10); W.done = 0; W.right = 0; W.answered = null; W.view = 'quiz';
+    nextQuestion(); return;
+  }
+  if (act === 'quizall') {
+    W.queue = buildQueue(allWords(), 10); W.done = 0; W.right = 0; W.answered = null; W.view = 'quiz';
+    nextQuestion(); return;
+  }
+  if (act === 'reveal') { W.reveal = true; renderStudy(); return; }
+  if (act === 'known' || act === 'unknown') {
+    const cur = W.queue.shift();
+    reviewWord(cur.deck.id, cur.item.en, act === 'known');
+    W.done++; if (act === 'known') W.right++;
+    W.reveal = false;
+    renderStudy(); return;
+  }
+  if (act === 'answer') {
+    if (W.answered != null) return;
+    const i = parseInt(t.dataset.i, 10);
+    W.answered = i;
+    const q = W.q;
+    const ok = i === q.answer;
+    W.done++; if (ok) W.right++;
+    reviewWord(q.deck.id, q.item.en, ok);
+    renderQuiz(); return;
+  }
+  if (act === 'nextq') { W.queue.shift(); nextQuestion(); return; }
+});
+
+function renderSoundOrTalk() {
+  if (TAB === 'sound') renderSound();
+  else if (TAB === 'talk') renderTalk();
+}
+
+/* settings */
+function toggleSettings() {
+  const box = $('#settingsBox');
+  if (!box) return;
+  if (box.innerHTML) { box.innerHTML = ''; return; }
+  box.innerHTML = `<div class="card">
+    <div class="label">إعدادات</div>
+    <div class="setting"><span>سرعة الصوت</span>
+      <select id="setRate">
+        <option value="0.7"${S.settings.rate == 0.7 ? ' selected' : ''}>بطيء</option>
+        <option value="0.85"${S.settings.rate == 0.85 ? ' selected' : ''}>متوسط</option>
+        <option value="1"${S.settings.rate == 1 ? ' selected' : ''}>طبيعي</option>
+        <option value="1.15"${S.settings.rate == 1.15 ? ' selected' : ''}>سريع</option>
+      </select></div>
+    <div class="setting"><span>ينطق جُمل المدرّب لوحده</span>
+      <select id="setAuto"><option value="1"${S.settings.autoSpeak ? ' selected' : ''}>أيوه</option><option value="0"${!S.settings.autoSpeak ? ' selected' : ''}>لأ</option></select></div>
+    <div class="setting"><span>الترجمة العربي في المحادثة</span>
+      <select id="setAr"><option value="1"${S.settings.showAr ? ' selected' : ''}>تظهر</option><option value="0"${!S.settings.showAr ? ' selected' : ''}>تختفي</option></select></div>
+    <div class="setting"><span>مسح كل التقدم</span><button class="btn sm danger" data-act="reset">مسح</button></div>
+    ${LS ? '' : '<div class="muted small mt6">التخزين مقفول في المتصفح ده، فالتقدم هيضيع لما تقفل الصفحة.</div>'}
+  </div>`;
+  const r = $('#setRate'), a = $('#setAuto'), ar = $('#setAr');
+  if (r) r.addEventListener('change', () => { S.settings.rate = parseFloat(r.value); saveS(); say('This is the new speed.', S.settings.rate); });
+  if (a) a.addEventListener('change', () => { S.settings.autoSpeak = a.value === '1'; saveS(); });
+  if (ar) ar.addEventListener('change', () => { S.settings.showAr = ar.value === '1'; saveS(); });
+}
+document.addEventListener('click', function (e) {
+  const t = e.target.closest('[data-act="reset"]');
+  if (!t) return;
+  S = DEFAULT(); saveS(); paintStreak();
+  $('#settingsBox').innerHTML = '<div class="card flat small">تم المسح.</div>';
+  go('today');
+});
+
+/* boot */
+paintStreak();
+go('today');
+window.addEventListener('beforeunload', function () { try { if (synth) synth.cancel(); } catch (e) { } });
+</script>
+</body>
+</html>
