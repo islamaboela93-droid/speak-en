@@ -1042,6 +1042,15 @@ function renderToday() {
 }
 
 /* ---------- SOUND ---------- */
+function voiceNote() {
+  if (!synth) return '<div class="muted small mt">المتصفح ده مش بيدعم النطق الآلي، فاقرا الكلمة بصوت عالي بنفسك.</div>';
+  var vs = [];
+  try { vs = synth.getVoices() || []; } catch (e) { vs = []; }
+  var hasEn = vs.some(function (v) { return /^en/i.test(v.lang || ''); });
+  if (vs.length && !hasEn) return '<div class="muted small mt">مفيش صوت إنجليزي متسطب على الجهاز. من إعدادات الصوت في الموبايل نزّل صوت English عشان تسمع النموذج.</div>';
+  if (!SR) return '<div class="muted small mt">المتصفح ده مش بيدعم التعرف على الكلام، فهنعتمد على السمع والمقارنة: سجّل واسمع نفسك ورا النموذج.</div>';
+  return '';
+}
 let SND = { group: 0, idx: 0 };
 function renderSound() {
   const g = PRON[SND.group];
@@ -1110,7 +1119,7 @@ function renderSound() {
       <button class="btn sm soft" data-act="sndok">نطقتها صح</button>
       <button class="btn sm" data-act="sndnext">التالي ›</button>
     </div>
-    ${SR ? '' : '<div class="muted small mt">المتصفح ده مش بيدعم التعرف على الكلام، فهنعتمد على السمع والمقارنة. سجّل واسمع نفسك ورا النموذج.'}</div>'}
+    ${voiceNote()}
   </div>
 
   <div class="card flat">
