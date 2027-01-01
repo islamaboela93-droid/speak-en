@@ -1096,7 +1096,7 @@ function renderSound() {
     <div class="target">
       <div class="word en">${esc(it.w)}</div>
       <div class="say">${esc(it.say || '')}</div>
-      ${st.ok ? '<div class="pill mt6">✅ اتدربت قبل كده</div>' : ''}
+      ${st.ok ? '<div class="pill mt6">اتدربت قبل كده</div>' : ''}
     </div>
     <div class="recwrap">
       <button class="roundbtn" data-act="say" data-text="${esc(it.w)}" data-rate="0.9">${IC.speaker}</button>
@@ -1124,7 +1124,7 @@ function renderSound() {
 
   <div class="card flat">
     <div class="h3">إزاي تتدرب صح</div>
-    <div class="small muted mt6">١. اسمع الكلمة (🔊). ٢. اسمعها بطيء (🐢). ٣. سجّل وانت بتقولها. ٤. اسمع تسجيلك. ٥. لو مش زي النموذج، جرّب تاني.</div>
+    <div class="small muted mt6">١. اسمع الكلمة من زرار الصوت. ٢. اسمعها من زرار البطيء. ٣. سجّل وانت بتقولها. ٤. اسمع تسجيلك. ٥. لو مش زي النموذج، جرّب تاني.</div>
   </div>`;
 }
 
@@ -1170,7 +1170,7 @@ function renderTalk() {
   <div class="bar" style="margin-bottom:12px"><i style="width:${pct}%"></i></div>
   <div class="chat">${msgs}</div>
   ${TALK.done ? `<div class="card">
-      <div class="h2">خلصت الموقف 👏</div>
+      <div class="h2">خلصت الموقف</div>
       <div class="muted mt6">ردود سليمة: ${TALK.matched} من ${sc.turns.length}</div>
       <div class="row mt" style="gap:8px">
         <button class="btn soft" data-act="scenrestart">أعد من الأول</button>
@@ -1340,7 +1340,7 @@ function renderDeck() {
   <div class="card" style="padding:6px 0">
     ${d.items.map(it => {
       const w = S.words[wordKey(d.id, it.en)] || {};
-      const mark = w.seen ? (w.box >= 3 ? '✅' : '🟡') : '';
+      const mark = w.seen ? (w.box >= 3 ? '✓' : '·') : '';
       return `<div class="deck" style="cursor:default">
         <span style="font-size:15px">${mark}</span>
         <span><span class="nm en">${esc(it.en)}</span><br><span class="st">${esc(it.ar)}</span></span>
@@ -1360,7 +1360,7 @@ function renderStudy() {
   const q = W.queue;
   if (!q.length) {
     $('#scr-words').innerHTML = `<div class="card center">
-      <div class="h2">خلصت الجلسة ✅</div>
+      <div class="h2">خلصت الجلسة</div>
       <div class="muted mt6">${W.done} كلمة في الجلسة دي · ${W.right} عرفتها</div>
       <div class="row mt" style="justify-content:center;gap:8px">
         <button class="btn primary" data-act="decks">رجوع للكلمات</button>
@@ -1384,7 +1384,7 @@ function renderStudy() {
     </div>
   </div>
   ${W.reveal ? `<div class="row" style="gap:8px">
-      <button class="btn primary wide" data-act="known">عرفتها ✅</button>
+      <button class="btn primary wide" data-act="known">عرفتها</button>
       <button class="btn wide" data-act="unknown">مش متأكد</button>
     </div>` : `<button class="btn primary wide" data-act="reveal">اعرض المعنى</button>`}`;
 }
@@ -1414,7 +1414,7 @@ function renderQuiz() {
     return `<button class="${cls}" data-act="answer" data-i="${i}" ${answered != null ? 'disabled' : ''}>${esc(o)}</button>`;
   }).join('')}
     </div>
-    ${answered != null ? `<div class="feedback ${answered === q.answer ? 'good' : 'bad'}">${answered === q.answer ? 'صح ✅' : 'الصح: ' + esc(q.options[q.answer])}</div>
+    ${answered != null ? `<div class="feedback ${answered === q.answer ? 'good' : 'bad'}">${answered === q.answer ? 'صح' : 'الصح: ' + esc(q.options[q.answer])}</div>
       <button class="btn primary wide mt" data-act="nextq">التالي ›</button>` : ''}
   </div>`;
 }
